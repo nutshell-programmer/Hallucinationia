@@ -2,12 +2,16 @@
 
 [ext_resource type="Script" uid="uid://7isk21g7qe2u" path="res://player.gd" id="1_4flbx"]
 [ext_resource type="PackedScene" uid="uid://dqebdfoiiii14" path="res://ui.tscn" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://crrfs4trkoe7j" path="res://audio_stream_player.gd" id="3_i3pqv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_xrivr"]
 
+[sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_uhqqe"]
+
 [node name="player" type="CharacterBody3D" unique_id=1994899125]
+visible = false
 script = ExtResource("1_4flbx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2014841655]
@@ -24,5 +28,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0025414228, 0.07959175)
 target_position = Vector3(0, 0, -2)
 
 [node name="UI" parent="." unique_id=2011704118 instance=ExtResource("2_onrkg")]
+
+[node name="RetroMicrophoneVectorSketchIcon260Nw467759165" parent="UI" index="2" unique_id=491375187]
+visible = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2061324102]
+stream = SubResource("AudioStreamMicrophone_uhqqe")
+bus = &"Mic Input"
+script = ExtResource("3_i3pqv")
 
 [editable path="UI"]
