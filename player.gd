@@ -5,20 +5,16 @@ var gravity = 20
 var cam_sen = 0.3
 @onready var camera = $Camera3D
 @onready var heart = $UI/Heart
+@onready var raycast = $Camera3D/RayCast3D
+@onready var indicator_nothing = $UI/player_interaction_ui/Indicator
+@onready var indicator_something = $UI/player_interaction_ui/Indicator2
 var insanity = 0.0
 var insanity_increase = 0.05 # per second (takes about 3 and a half minutes to hit 11)
 var is_in_11 = false
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-
-func _process(delta):
-	if is_in_11 == false:
-		insanity = min(insanity + insanity_increase * delta, 11)
-		heart.insanity = insanity
-	
-	if insanity >= 11:
-		is_in_11 = true
+	indicator_something.visible = false
 
 func _input(event):
 	if event is InputEventMouseMotion:
@@ -39,4 +35,22 @@ func _physics_process(delta):
 	velocity.y -= gravity * delta
 	
 	move_and_slide()
+	
+func _process(delta):
+	if is_in_11 == false:
+		insanity = min(insanity + insanity_increase * delta, 11)
+		heart.insanity = insanity
+	
+	if insanity >= 11:
+		is_in_11 = true
+		
+	if raycast.is_colliding():
+		var object = raycast.get_collider()
+		
+		while object != null:
+			object.get_parent()
+		
+		if object.is_in_group("Pickables"):
+			if Input.is_action_just_pressed("Interact"):
+				object.get_parent().queue_free()
 	
