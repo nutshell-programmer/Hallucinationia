@@ -4,19 +4,16 @@ var speed = 5
 var gravity = 20
 var cam_sen = 0.3
 @onready var camera = $Camera3D
-@onready var sanity_bar = $"UI/Sanity Bar"
-var sanity_increase = 0.2
-var fill = sanity_bar.get_theme_stylebox("fill").duplicate()
+@onready var heart = $UI/Heart
+var insanity = 0.0
+var insanity_increase = 0.05 # per second (takes about 3 and a half minutes to hit 11)
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	sanity_bar.value = 0
-	sanity_bar.max_value = 11
-	while true:
-		await get_tree().create_timer(2).timeout
-		sanity_bar.value += sanity_increase
-		if sanity_bar.value == 2:
-			pass
+
+func _process(delta):
+	insanity = min(insanity + insanity_increase * delta, 11)
+	heart.insanity = insanity
 
 func _input(event):
 	if event is InputEventMouseMotion:

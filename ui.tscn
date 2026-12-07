@@ -1,26 +1,6 @@
 [gd_scene format=3 uid="uid://dqebdfoiiii14"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13qdw"]
-bg_color = Color(0.0627451, 0.41568628, 1, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+[ext_resource type="PackedScene" path="res://heart/heart.tscn" id="1_heart"]
 
 [node name="UI" type="Control" unique_id=2011704118]
 layout_mode = 3
@@ -29,22 +9,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
-[node name="Sanity Bar" type="ProgressBar" parent="." unique_id=1221385891]
+[node name="Heart" parent="." unique_id=729615311 instance=ExtResource("1_heart")]
 layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -156.0
-offset_top = -165.0
-offset_right = -103.0
-offset_bottom = 165.0
-grow_horizontal = 0
-grow_vertical = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_xrivr")
-theme_override_styles/fill = SubResource("StyleBoxFlat_13qdw")
-max_value = 11.0
-fill_mode = 3
-show_percentage = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -31.0
+offset_top = -254.0
+offset_right = 201.0
+offset_bottom = -10.0
+grow_vertical = 0
