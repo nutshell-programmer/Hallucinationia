@@ -4,9 +4,19 @@ var speed = 5
 var gravity = 20
 var cam_sen = 0.3
 @onready var camera = $Camera3D
+@onready var sanity_bar = $"UI/Sanity Bar"
+var sanity_increase = 0.2
+var fill = sanity_bar.get_theme_stylebox("fill").duplicate()
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	sanity_bar.value = 0
+	sanity_bar.max_value = 11
+	while true:
+		await get_tree().create_timer(2).timeout
+		sanity_bar.value += sanity_increase
+		if sanity_bar.value == 2:
+			pass
 
 func _input(event):
 	if event is InputEventMouseMotion:
@@ -27,3 +37,4 @@ func _physics_process(delta):
 	velocity.y -= gravity * delta
 	
 	move_and_slide()
+	
