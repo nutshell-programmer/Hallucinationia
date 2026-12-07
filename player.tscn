@@ -21,7 +21,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5559467, -0.07959175)
 
 [node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=300016730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0025414228, 0.07959175)
-target_position = Vector3(0, 0, -3)
+target_position = Vector3(0, 0, -2)
 
 [node name="UI" parent="." unique_id=2011704118 instance=ExtResource("2_onrkg")]
 

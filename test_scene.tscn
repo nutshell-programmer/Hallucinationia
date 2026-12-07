@@ -40,6 +40,7 @@ size = Vector3(0.5, 0.5, 0.5)
 [node name="Area3D" type="Area3D" parent="CSGBox3D2" unique_id=595660807 groups=["Pickables"]]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D2/Area3D" unique_id=144023485]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 shape = SubResource("SphereShape3D_xrivr")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=181314189]
@@ -48,8 +49,46 @@ use_collision = true
 size = Vector3(0.5, 0.5, 0.5)
 
 [node name="Area3D" type="Area3D" parent="CSGBox3D3" unique_id=1856797675 groups=["Pickables"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19122863, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D3/Area3D" unique_id=1270416467]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+shape = SubResource("SphereShape3D_xrivr")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1643812908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8132696, 0.77487683, -2.3818035)
+use_collision = true
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="Area3D" type="Area3D" parent="CSGBox3D5" unique_id=1682756814 groups=["Pickables"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19122863, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D5/Area3D" unique_id=1590952865]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+shape = SubResource("SphereShape3D_xrivr")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=178262935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8132696, 0.77487683, 2.6193166)
+use_collision = true
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="Area3D" type="Area3D" parent="CSGBox3D6" unique_id=249986885 groups=["Pickables"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19122863, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D6/Area3D" unique_id=1614155493]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+shape = SubResource("SphereShape3D_xrivr")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="." unique_id=1760740617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7492647, 0.77487683, 2.6193166)
+use_collision = true
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="Area3D" type="Area3D" parent="CSGBox3D7" unique_id=1543638945 groups=["Pickables"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19122863, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D7/Area3D" unique_id=685958687]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 shape = SubResource("SphereShape3D_xrivr")
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=572628687]
@@ -60,4 +99,5 @@ size = Vector3(0.5, 0.5, 0.5)
 [node name="Area3D" type="Area3D" parent="CSGBox3D4" unique_id=1388124351 groups=["Pickables"]]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D4/Area3D" unique_id=68541832]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 shape = SubResource("SphereShape3D_xrivr")
