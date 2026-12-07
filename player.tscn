@@ -34,7 +34,6 @@ visible = false
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2061324102]
 stream = SubResource("AudioStreamMicrophone_uhqqe")
-bus = &"Mic Input"
 script = ExtResource("3_i3pqv")
 
 [editable path="UI"]
