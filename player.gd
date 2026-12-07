@@ -7,13 +7,18 @@ var cam_sen = 0.3
 @onready var heart = $UI/Heart
 var insanity = 0.0
 var insanity_increase = 0.05 # per second (takes about 3 and a half minutes to hit 11)
+var is_in_11 = false
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func _process(delta):
-	insanity = min(insanity + insanity_increase * delta, 11)
-	heart.insanity = insanity
+	if is_in_11 == false:
+		insanity = min(insanity + insanity_increase * delta, 11)
+		heart.insanity = insanity
+	
+	if insanity >= 11:
+		is_in_11 = true
 
 func _input(event):
 	if event is InputEventMouseMotion:
