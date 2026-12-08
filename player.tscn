@@ -1,11 +1,34 @@
 [gd_scene format=3 uid="uid://loovgc3hlnw7"]
 
-[ext_resource type="Script" uid="uid://7isk21g7qe2u" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://7isk21g7qe2u" path="res://Scripts/player.gd" id="1_4flbx"]
 [ext_resource type="PackedScene" uid="uid://dqebdfoiiii14" path="res://ui.tscn" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://b06w4271c3ghx" path="res://Scripts/panic_minigame.gd" id="3_i3pqv"]
+[ext_resource type="Script" uid="uid://cp06v51rhjmvp" path="res://Scripts/key_prompt.gd" id="4_hqtel"]
+[ext_resource type="PackedScene" uid="uid://cl3e7w7ad3qea" path="res://panic_minigame_ui.tscn" id="5_sweqy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_xrivr"]
+
+[sub_resource type="Resource" id="Resource_sweqy"]
+script = ExtResource("4_hqtel")
+key = 87
+metadata/_custom_type_script = "uid://cp06v51rhjmvp"
+
+[sub_resource type="Resource" id="Resource_2hs0m"]
+script = ExtResource("4_hqtel")
+key = 83
+metadata/_custom_type_script = "uid://cp06v51rhjmvp"
+
+[sub_resource type="Resource" id="Resource_1jxqw"]
+script = ExtResource("4_hqtel")
+key = 65
+metadata/_custom_type_script = "uid://cp06v51rhjmvp"
+
+[sub_resource type="Resource" id="Resource_dw050"]
+script = ExtResource("4_hqtel")
+key = 68
+metadata/_custom_type_script = "uid://cp06v51rhjmvp"
 
 [node name="player" type="CharacterBody3D" unique_id=1994899125]
 visible = false
@@ -26,7 +49,11 @@ target_position = Vector3(0, 0, -2)
 
 [node name="UI" parent="." unique_id=2011704118 instance=ExtResource("2_onrkg")]
 
-[node name="RetroMicrophoneVectorSketchIcon260Nw467759165" parent="UI" index="2" unique_id=491375187]
-visible = false
+[node name="Panic_Minigame" type="Node3D" parent="." unique_id=1605848298]
+script = ExtResource("3_i3pqv")
+key_prompts = Array[ExtResource("4_hqtel")]([SubResource("Resource_sweqy"), SubResource("Resource_2hs0m"), SubResource("Resource_1jxqw"), SubResource("Resource_dw050")])
+
+[node name="panic_minigame_UI" parent="Panic_Minigame" unique_id=1630402023 instance=ExtResource("5_sweqy")]
 
 [editable path="UI"]
+[editable path="Panic_Minigame/panic_minigame_UI"]

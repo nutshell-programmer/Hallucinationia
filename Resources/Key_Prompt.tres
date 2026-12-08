@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Key_Prompt" format=3 uid="uid://d4hqefp3wts2l"]
+
+[ext_resource type="Script" uid="uid://cp06v51rhjmvp" path="res://Scripts/key_prompt.gd" id="1_hjgpb"]
+
+[resource]
+script = ExtResource("1_hjgpb")
+key = 87
+metadata/_custom_type_script = "uid://cp06v51rhjmvp"
