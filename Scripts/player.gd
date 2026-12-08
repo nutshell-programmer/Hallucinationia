@@ -7,6 +7,7 @@ var cam_sen = 0.3
 @onready var heart = $UI/Heart
 @onready var raycast = $Camera3D/RayCast3D
 @onready var indicator_something = $UI/player_interaction_ui/Indicator2
+@onready var panic_minigame = $Panic_Minigame
 var insanity = 0.0
 var insanity_increase = 0.05 # per second (takes about 3 and a half minutes to hit 11)
 var is_in_11 = false
@@ -51,11 +52,15 @@ func _process(delta):
 			var area = object.get_child(0)
 		
 			if area.is_in_group("Pickables"):
-				indicator_something.visible = true
-				if Input.is_action_just_pressed("Interact"):
-					object.queue_free()
-					insanity = max(insanity - 2, 0)
-					heart.insanity = insanity
+				if panic_minigame.active == true:
+					indicator_something.visible = false
+				else:
+					indicator_something.visible = true
+					if Input.is_action_just_pressed("Interact"):
+						object.queue_free()
+						insanity = max(insanity - 2, 0)
+						heart.insanity = insanity
+				
 			else:
 				indicator_something.visible = false
 	else:
