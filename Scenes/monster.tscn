@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cb01epuf5y3bm"]
+
+[ext_resource type="Script" uid="uid://cgplm301grvvq" path="res://Scripts/monster.gd" id="1_s3gyj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_xrivr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c5q2p"]
+albedo_color = Color(0.8901961, 0, 0.13333334, 1)
+
+[node name="monster" type="CharacterBody3D" unique_id=1125992757]
+script = ExtResource("1_s3gyj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1166237419]
+shape = SubResource("CapsuleShape3D_xrivr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1967611572]
+mesh = SubResource("CapsuleMesh_xrivr")
+surface_material_override/0 = SubResource("StandardMaterial3D_c5q2p")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1154107804]
+target_desired_distance = 0.5
+path_height_offset = -1.0

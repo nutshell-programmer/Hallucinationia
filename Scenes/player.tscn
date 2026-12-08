@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://loovgc3hlnw7"]
 
 [ext_resource type="Script" uid="uid://7isk21g7qe2u" path="res://Scripts/player.gd" id="1_4flbx"]
-[ext_resource type="PackedScene" uid="uid://dqebdfoiiii14" path="res://ui.tscn" id="2_onrkg"]
+[ext_resource type="PackedScene" uid="uid://dqebdfoiiii14" path="res://Scenes/ui.tscn" id="2_onrkg"]
 [ext_resource type="Script" uid="uid://b06w4271c3ghx" path="res://Scripts/panic_minigame.gd" id="3_i3pqv"]
 [ext_resource type="Script" uid="uid://cp06v51rhjmvp" path="res://Scripts/key_prompt.gd" id="4_hqtel"]
 [ext_resource type="Texture2D" uid="uid://c2fno53ovur6k" path="res://67f910699ec589e3f8ce52d7_757491679_pp0279-5_variant_main_image_DS.jpg" id="5_b26j0"]
-[ext_resource type="PackedScene" uid="uid://cl3e7w7ad3qea" path="res://panic_minigame_ui.tscn" id="5_sweqy"]
+[ext_resource type="PackedScene" uid="uid://cl3e7w7ad3qea" path="res://Scenes/panic_minigame_ui.tscn" id="5_sweqy"]
 [ext_resource type="Texture2D" uid="uid://cd5h6mr7yxf7v" path="res://letter_s_PNG41.png" id="6_n7ghd"]
 [ext_resource type="Texture2D" uid="uid://lmk1vtl25wr" path="res://images.png" id="7_nvl01"]
 [ext_resource type="Texture2D" uid="uid://d2u5ekghhi8fi" path="res://images (1).png" id="8_ivps1"]

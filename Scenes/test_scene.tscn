@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://pfgld7vk5jwq"]
 
-[ext_resource type="PackedScene" uid="uid://loovgc3hlnw7" path="res://player.tscn" id="1_uhqqe"]
+[ext_resource type="PackedScene" uid="uid://loovgc3hlnw7" path="res://Scenes/player.tscn" id="1_r5l72"]
+[ext_resource type="PackedScene" uid="uid://cb01epuf5y3bm" path="res://Scenes/monster.tscn" id="2_50ct6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6adnx"]
 sky_top_color = Color(0.06369409, 0.08581095, 0.115269445, 1)
@@ -16,6 +17,10 @@ sky = SubResource("Sky_uhqqe")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_xrivr"]
 
+[sub_resource type="NavigationMesh" id="NavigationMesh_xrivr"]
+vertices = PackedVector3Array(5.3324947, 1, -4.5, 5.3324947, 1, 4.5, 14.332495, 1, 4.5, 14.332495, 1, -4.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+
 [node name="test scene" type="Node3D" unique_id=1918236897]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1230565494]
@@ -29,7 +34,7 @@ shadow_enabled = true
 use_collision = true
 size = Vector3(10, 1, 10)
 
-[node name="player" parent="." unique_id=1994899125 instance=ExtResource("1_uhqqe")]
+[node name="player" parent="." unique_id=1994899125 instance=ExtResource("1_r5l72")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09774041, 1.2331827, 0.6657777)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1488172025]
@@ -101,3 +106,34 @@ size = Vector3(0.5, 0.5, 0.5)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D4/Area3D" unique_id=68541832]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 shape = SubResource("SphereShape3D_xrivr")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=401142563]
+navigation_mesh = SubResource("NavigationMesh_xrivr")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="NavigationRegion3D" unique_id=338910026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.832495, 0, 0)
+use_collision = true
+size = Vector3(10, 1, 10)
+
+[node name="monster" parent="." unique_id=1125992757 node_paths=PackedStringArray("waypoints_parent") instance=ExtResource("2_50ct6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.965422, 1.5, -2.0856857)
+waypoints_parent = NodePath("../Waypoints")
+
+[node name="MeshInstance3D" parent="monster" index="1" unique_id=1967611572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2841644, 0, 6.166181)
+
+[node name="Waypoints" type="Node3D" parent="." unique_id=87064785]
+
+[node name="Marker3D" type="Marker3D" parent="Waypoints" unique_id=590085328]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 6.4589543, 1, 3.559195)
+
+[node name="Marker3D2" type="Marker3D" parent="Waypoints" unique_id=1587832444]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 14.076075, 1, 3.559195)
+
+[node name="Marker3D3" type="Marker3D" parent="Waypoints" unique_id=305005331]
+transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 14.070527, 1, -3.3427715)
+
+[node name="Marker3D4" type="Marker3D" parent="Waypoints" unique_id=1120729331]
+transform = Transform3D(-0.5, 0, -4.371139e-08, 0, 0.5, 0, 4.371139e-08, 0, -0.5, 6.4645014, 1, -3.7537422)
+
+[editable path="monster"]
