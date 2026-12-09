@@ -4,11 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://dqebdfoiiii14" path="res://Scenes/ui.tscn" id="2_onrkg"]
 [ext_resource type="Script" uid="uid://b06w4271c3ghx" path="res://Scripts/panic_minigame.gd" id="3_i3pqv"]
 [ext_resource type="Script" uid="uid://cp06v51rhjmvp" path="res://Scripts/key_prompt.gd" id="4_hqtel"]
-[ext_resource type="Texture2D" uid="uid://c2fno53ovur6k" path="res://67f910699ec589e3f8ce52d7_757491679_pp0279-5_variant_main_image_DS.jpg" id="5_b26j0"]
+[ext_resource type="Texture2D" uid="uid://dmwkbshaicd7a" path="res://IMG_0411.PNG" id="5_f1ek2"]
 [ext_resource type="PackedScene" uid="uid://cl3e7w7ad3qea" path="res://Scenes/panic_minigame_ui.tscn" id="5_sweqy"]
-[ext_resource type="Texture2D" uid="uid://cd5h6mr7yxf7v" path="res://letter_s_PNG41.png" id="6_n7ghd"]
-[ext_resource type="Texture2D" uid="uid://lmk1vtl25wr" path="res://images.png" id="7_nvl01"]
-[ext_resource type="Texture2D" uid="uid://d2u5ekghhi8fi" path="res://images (1).png" id="8_ivps1"]
+[ext_resource type="Texture2D" uid="uid://dydh6udw7ti1q" path="res://IMG_0412.PNG" id="6_tx1dd"]
+[ext_resource type="Texture2D" uid="uid://b80yehni0x5j4" path="res://IMG_0413.PNG" id="7_gymyn"]
+[ext_resource type="Texture2D" uid="uid://by7f2jnj6cb7d" path="res://IMG_0414.PNG" id="8_pu2lt"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 
@@ -17,25 +17,25 @@
 [sub_resource type="Resource" id="Resource_sweqy"]
 script = ExtResource("4_hqtel")
 key = 87
-key_texture = ExtResource("5_b26j0")
+key_texture = ExtResource("5_f1ek2")
 metadata/_custom_type_script = "uid://cp06v51rhjmvp"
 
 [sub_resource type="Resource" id="Resource_2hs0m"]
 script = ExtResource("4_hqtel")
 key = 83
-key_texture = ExtResource("6_n7ghd")
+key_texture = ExtResource("6_tx1dd")
 metadata/_custom_type_script = "uid://cp06v51rhjmvp"
 
 [sub_resource type="Resource" id="Resource_1jxqw"]
 script = ExtResource("4_hqtel")
 key = 65
-key_texture = ExtResource("7_nvl01")
+key_texture = ExtResource("7_gymyn")
 metadata/_custom_type_script = "uid://cp06v51rhjmvp"
 
 [sub_resource type="Resource" id="Resource_dw050"]
 script = ExtResource("4_hqtel")
 key = 68
-key_texture = ExtResource("8_ivps1")
+key_texture = ExtResource("8_pu2lt")
 metadata/_custom_type_script = "uid://cp06v51rhjmvp"
 
 [node name="player" type="CharacterBody3D" unique_id=1994899125]

@@ -16,6 +16,7 @@ var event_timer: Timer
 
 func _ready():
 	player.set_physics_process(true)
+	calmness_bar.value = 0
 	event_timer = Timer.new()
 	event_timer.one_shot = true
 	prompt_icon.visible = false
@@ -54,7 +55,7 @@ func _unhandled_input(event):
 		if event.keycode == current.key:
 			calm += calm_increase
 			calmness_bar.value = calm
-			if calmness_bar.value >= 11:
+			if calmness_bar.value >= 10:
 				finish_panic()
 			else:
 				pick_new_prompt()
