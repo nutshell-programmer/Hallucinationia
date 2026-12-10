@@ -31,13 +31,14 @@ transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545
 shadow_enabled = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1155979089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.762207, 0)
 use_collision = true
-size = Vector3(10, 1, 10)
+size = Vector3(10, 6.524414, 10)
 
 [node name="CSGBox3D8" type="CSGBox3D" parent="." unique_id=674574064]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.988172, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.988172, -2.6870117, 0)
 use_collision = true
-size = Vector3(10, 1, 10)
+size = Vector3(10, 6.3740234, 10)
 
 [node name="player" parent="." unique_id=1994899125 instance=ExtResource("1_r5l72")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09774041, 1.2331827, 0.6657777)
@@ -116,9 +117,9 @@ shape = SubResource("SphereShape3D_xrivr")
 navigation_mesh = SubResource("NavigationMesh_xrivr")
 
 [node name="CSGBox3D8" type="CSGBox3D" parent="NavigationRegion3D" unique_id=338910026]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.832495, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.832495, -2.7351074, 0)
 use_collision = true
-size = Vector3(10, 1, 10)
+size = Vector3(10, 6.470215, 10)
 
 [node name="monster" parent="." unique_id=1125992757 instance=ExtResource("2_50ct6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.965422, 1.5, -2.0856857)

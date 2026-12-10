@@ -9,6 +9,9 @@ var cam_sen = 0.3
 @onready var indicator_something = $UI/player_interaction_ui/Indicator2
 @onready var panic_minigame = $Panic_Minigame
 @onready var stamina_bar = $Stamina_Interface/ProgressBar
+@onready var collision_shape = $CollisionShape3D
+var is_crouching = false
+var crouch_speed = 1.5
 var stamina_drain = 10
 var stamina_regen = 10
 var can_start_timer = false
@@ -25,7 +28,7 @@ func _ready():
 	indicator_something.visible = false
 	stamina_bar.visible = false
 	stamina_bar.value = 100
-	
+	is_crouching = false
 
 func _input(event):
 	if event is InputEventMouseMotion:
@@ -47,7 +50,7 @@ func _physics_process(delta):
 		stamina_bar.add_theme_stylebox_override("fill", fill) 
 		
 	
-	if Input.is_action_pressed("Sprint") and input_2D != Vector2.ZERO and stamina_bar.value > 0 and tired == false:
+	if Input.is_action_pressed("Sprint") and input_2D != Vector2.ZERO and stamina_bar.value > 0 and tired == false and is_crouching == false:
 		is_sprinting = true
 		speed = sprint_speed
 		stamina_bar.value -= stamina_drain * delta
@@ -67,10 +70,21 @@ func _physics_process(delta):
 					tired = false
 					fill.bg_color = Color.GREEN
 					stamina_bar.add_theme_stylebox_override("fill", fill) 
+					
+	if Input.is_action_pressed("Crouch"):
+		is_crouching = true
+		collision_shape.shape.height = 0.5
+	else:
+		is_crouching = false
+		collision_shape.shape.height = 2
 		
-	
-	velocity.x = direction.x * speed
-	velocity.z = direction.z * speed
+	if is_crouching == false:
+		velocity.x = direction.x * speed
+		velocity.z = direction.z * speed
+	else:
+		velocity.x = direction.x * crouch_speed
+		velocity.z = direction.z * crouch_speed
+
 	
 	velocity.y -= gravity * delta
 	
