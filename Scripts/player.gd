@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-var speed = 5
+var speed = 3
 var gravity = 20
 var cam_sen = 0.3
 @onready var camera = $Camera3D
@@ -8,13 +8,24 @@ var cam_sen = 0.3
 @onready var raycast = $Camera3D/RayCast3D
 @onready var indicator_something = $UI/player_interaction_ui/Indicator2
 @onready var panic_minigame = $Panic_Minigame
+@onready var stamina_bar = $Stamina_Interface/ProgressBar
+var stamina_drain = 10
+var stamina_regen = 10
+var can_start_timer = false
+var timer = 0.5
+var sprint_speed = 6
+var tired = false
 var insanity = 0.0
 var insanity_increase = 0.05 # per second (takes about 3 and a half minutes to hit 11)
 var is_in_11 = false
+var is_sprinting: bool
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	indicator_something.visible = false
+	stamina_bar.visible = false
+	stamina_bar.value = 100
+	
 
 func _input(event):
 	if event is InputEventMouseMotion:
@@ -28,11 +39,41 @@ func _physics_process(delta):
 	var input_2D = Input.get_vector("Left", "Right", "Forward", "Backward")
 	var input_3D = Vector3(input_2D.x, 0, input_2D.y)
 	var direction = transform.basis * input_3D
+	var fill = stamina_bar.get_theme_stylebox("fill").duplicate()
+	
+	if stamina_bar.value <= 0:
+		tired = true
+		fill.bg_color = Color.RED
+		stamina_bar.add_theme_stylebox_override("fill", fill) 
+		
+	
+	if Input.is_action_pressed("Sprint") and input_2D != Vector2.ZERO and stamina_bar.value > 0 and tired == false:
+		is_sprinting = true
+		speed = sprint_speed
+		stamina_bar.value -= stamina_drain * delta
+		can_start_timer = false
+		timer = 0.5
+		stamina_bar.visible = true
+	else:
+		is_sprinting = false
+		speed = 3
+		can_start_timer = true
+		if can_start_timer == true:
+			timer -= delta
+			if timer <= 0:
+				stamina_bar.value += stamina_regen * delta
+				if stamina_bar.value >= 100:
+					stamina_bar.visible = false
+					tired = false
+					fill.bg_color = Color.GREEN
+					stamina_bar.add_theme_stylebox_override("fill", fill) 
+		
 	
 	velocity.x = direction.x * speed
 	velocity.z = direction.z * speed
 	
 	velocity.y -= gravity * delta
+	
 	
 	move_and_slide()
 	
