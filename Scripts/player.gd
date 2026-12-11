@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-var speed = 3
+var speed = 2
 var gravity = 20
 var cam_sen = 0.3
 @onready var camera = $Camera3D
@@ -11,17 +11,20 @@ var cam_sen = 0.3
 @onready var stamina_bar = $Stamina_Interface/ProgressBar
 @onready var collision_shape = $CollisionShape3D
 var is_crouching = false
-var crouch_speed = 1.5
+var crouch_speed = 1
 var stamina_drain = 10
 var stamina_regen = 10
 var can_start_timer = false
 var timer = 0.5
-var sprint_speed = 6
+var sprint_speed = 4
 var tired = false
 var insanity = 0.0
 var insanity_increase = 0.05 # per second (takes about 3 and a half minutes to hit 11)
 var is_in_11 = false
 var is_sprinting: bool
+const bob_freq = 2
+const bob_amp = 0.08
+var t_bob = 0
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -59,7 +62,7 @@ func _physics_process(delta):
 		stamina_bar.visible = true
 	else:
 		is_sprinting = false
-		speed = 3
+		speed = 2
 		can_start_timer = true
 		if can_start_timer == true:
 			timer -= delta
@@ -101,6 +104,9 @@ func _process(delta):
 	else:
 		is_in_11 = false
 		
+	t_bob += delta * velocity.length() * float(is_on_floor())
+	camera.position = headbob(t_bob)
+		
 	if raycast.is_colliding():
 		var object = raycast.get_collider()
 		if object.get_child_count() > 0:
@@ -120,5 +126,11 @@ func _process(delta):
 				indicator_something.visible = false
 	else:
 		indicator_something.visible = false
+		
+func headbob(time):
+	var pos = Vector3.ZERO
+	pos.y = sin(time * bob_freq) * bob_amp
+	pos.x = cos(time * bob_freq / 2) * bob_amp	
+	return pos
 		
 	

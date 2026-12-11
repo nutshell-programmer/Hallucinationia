@@ -45,13 +45,6 @@ script = ExtResource("1_4flbx")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2014841655]
 shape = SubResource("CapsuleShape3D_xrivr")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1856414787]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5559467, -0.07959175)
-
-[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=300016730]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0025414228, 0.07959175)
-target_position = Vector3(0, 0, -2)
-
 [node name="UI" parent="." unique_id=2011704118 instance=ExtResource("2_onrkg")]
 
 [node name="Panic_Minigame" type="Node3D" parent="." unique_id=1605848298]
@@ -68,6 +61,13 @@ offset_bottom = 57.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=910694067]
 mesh = SubResource("CapsuleMesh_13qdw")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1856414787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5559467, -0.07959175)
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=300016730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0025414228, 0.07959175)
+target_position = Vector3(0, 0, -2)
 
 [editable path="UI"]
 [editable path="Panic_Minigame/panic_minigame_UI"]
