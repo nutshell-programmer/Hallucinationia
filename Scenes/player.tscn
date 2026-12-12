@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dydh6udw7ti1q" path="res://IMG_0412.PNG" id="6_tx1dd"]
 [ext_resource type="Texture2D" uid="uid://b80yehni0x5j4" path="res://IMG_0413.PNG" id="7_gymyn"]
 [ext_resource type="Texture2D" uid="uid://by7f2jnj6cb7d" path="res://IMG_0414.PNG" id="8_pu2lt"]
+[ext_resource type="PackedScene" path="res://Scenes/post_process.tscn" id="9_post"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 
@@ -68,6 +69,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5559467, -0.07959175)
 [node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=300016730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0025414228, 0.07959175)
 target_position = Vector3(0, 0, -2)
+
+[node name="PostProcess" parent="." instance=ExtResource("9_post")]
 
 [editable path="UI"]
 [editable path="Panic_Minigame/panic_minigame_UI"]

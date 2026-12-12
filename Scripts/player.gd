@@ -22,11 +22,13 @@ var insanity = 0.0
 var insanity_increase = 0.05 # per second (takes about 3 and a half minutes to hit 11)
 var is_in_11 = false
 var is_sprinting: bool
-const bob_freq = 2
-const bob_amp = 0.08
-var t_bob = 0
+const bob_freq = 2.4
+const bob_amp = 0.05
+var t_bob = 0.0
+var cam_start_pos = Vector3.ZERO
 
 func _ready():
+	cam_start_pos = camera.position
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	indicator_something.visible = false
 	stamina_bar.visible = false
@@ -104,8 +106,13 @@ func _process(delta):
 	else:
 		is_in_11 = false
 		
-	t_bob += delta * velocity.length() * float(is_on_floor())
-	camera.position = headbob(t_bob)
+	
+	var flat_speed = Vector2(velocity.x, velocity.z).length()
+	var target_pos = cam_start_pos
+	if is_on_floor() and flat_speed > 0.1:
+		t_bob += delta * flat_speed
+		target_pos += headbob(t_bob)
+		camera.position = camera.position.lerp(target_pos, delta * 10)
 		
 	if raycast.is_colliding():
 		var object = raycast.get_collider()
@@ -113,7 +120,7 @@ func _process(delta):
 			var area = object.get_child(0)
 		
 			if area.is_in_group("Pickables"):
-				if panic_minigame.active == true:
+				if panic_minigame.active == true or is_sprinting == true:
 					indicator_something.visible = false
 				else:
 					indicator_something.visible = true
@@ -130,7 +137,9 @@ func _process(delta):
 func headbob(time):
 	var pos = Vector3.ZERO
 	pos.y = sin(time * bob_freq) * bob_amp
-	pos.x = cos(time * bob_freq / 2) * bob_amp	
+	pos.x = cos(time * bob_freq / 2) * bob_amp
+	if is_sprinting:
+		pos *= 1.5
 	return pos
 		
 	

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cyv8exl6h2hho"]
+
+[ext_resource type="Shader" uid="uid://b80kwl0t1bajy" path="res://Shaders/pixelate.gdshader" id="1_pix"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pix"]
+shader = ExtResource("1_pix")
+shader_parameter/pixel_size = 2.0
+shader_parameter/color_steps = 5.0
+shader_parameter/saturation = 0.4
+shader_parameter/tint = Color(0.78, 0.9, 0.8, 1)
+shader_parameter/darkness = 1.35
+shader_parameter/dither_strength = 0.8
+
+[node name="PostProcess" type="CanvasLayer" unique_id=444882723]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=295552212]
+material = SubResource("ShaderMaterial_pix")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
