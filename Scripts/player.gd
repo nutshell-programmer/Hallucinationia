@@ -120,7 +120,7 @@ func _process(delta):
 			var area = object.get_child(0)
 		
 			if area.is_in_group("Pickables"):
-				if panic_minigame.active == true or is_sprinting == true:
+				if panic_minigame.active == true:
 					indicator_something.visible = false
 				else:
 					indicator_something.visible = true
