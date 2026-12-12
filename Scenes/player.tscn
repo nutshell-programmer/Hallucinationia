@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://7isk21g7qe2u" path="res://Scripts/player.gd" id="1_4flbx"]
 [ext_resource type="PackedScene" uid="uid://dqebdfoiiii14" path="res://Scenes/ui.tscn" id="2_onrkg"]
 [ext_resource type="Script" uid="uid://b06w4271c3ghx" path="res://Scripts/panic_minigame.gd" id="3_i3pqv"]
-[ext_resource type="PackedScene" uid="uid://cl25i5md0ask0" path="res://stamina_interface.tscn" id="3_tx1dd"]
+[ext_resource type="PackedScene" uid="uid://cl25i5md0ask0" path="res://Scenes/stamina_interface.tscn" id="3_tx1dd"]
 [ext_resource type="Script" uid="uid://cp06v51rhjmvp" path="res://Scripts/key_prompt.gd" id="4_hqtel"]
 [ext_resource type="Texture2D" uid="uid://dmwkbshaicd7a" path="res://IMG_0411.PNG" id="5_f1ek2"]
 [ext_resource type="PackedScene" uid="uid://cl3e7w7ad3qea" path="res://Scenes/panic_minigame_ui.tscn" id="5_sweqy"]
@@ -68,7 +68,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5559467, -0.07959175)
 [node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=300016730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0025414228, 0.07959175)
 target_position = Vector3(0, 0, -2)
+collide_with_areas = true
+collide_with_bodies = false
 
 [editable path="UI"]
+[editable path="UI/Pill counter"]
 [editable path="Panic_Minigame/panic_minigame_UI"]
 [editable path="Stamina_Interface"]

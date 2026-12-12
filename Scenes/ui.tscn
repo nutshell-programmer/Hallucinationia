@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://crpmgp7qpdw61" path="res://heart/heart.tscn" id="1_heart"]
 [ext_resource type="Texture2D" uid="uid://cnnw4hq3ywk76" path="res://IMG_0409.PNG" id="2_27fn8"]
 [ext_resource type="Texture2D" uid="uid://5cwshs6avqih" path="res://IMG_0410.PNG" id="3_nltto"]
+[ext_resource type="PackedScene" uid="uid://cd3aw45jaq7ir" path="res://Scenes/pill_counter.tscn" id="4_2246s"]
 
 [node name="UI" type="Control" unique_id=2011704118]
 layout_mode = 3
@@ -46,3 +47,6 @@ texture = ExtResource("2_27fn8")
 visible = false
 scale = Vector2(0.05, 0.05)
 texture = ExtResource("3_nltto")
+
+[node name="Pill counter" parent="." unique_id=1213131864 instance=ExtResource("4_2246s")]
+layout_mode = 1

@@ -10,7 +10,7 @@ var event_timer: Timer
 
 @onready var player = $".."
 @onready var heart = $"../UI/Heart"
-@onready var calmness_bar = $panic_minigame_UI/ProgressBar
+@onready var calmness_bar = $panic_minigame_UI/TextureProgressBar
 @onready var prompt_icon = $panic_minigame_UI/TextureRect
 @onready var indicator = $"../UI/player_interaction_ui/Indicator"
 

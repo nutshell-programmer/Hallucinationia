@@ -1,18 +1,8 @@
 [gd_scene format=3 uid="uid://cl3e7w7ad3qea"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r5l72"]
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_50ct6"]
-bg_color = Color(0, 0.58807147, 0.93944263, 1)
-border_width_left = 3
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
+[ext_resource type="Texture2D" uid="uid://cuut35ltixaoj" path="res://CalmnessBar/under.png" id="1_mhr1k"]
+[ext_resource type="Texture2D" uid="uid://ciyln0sccarkd" path="res://CalmnessBar/over.png" id="2_8tyuj"]
+[ext_resource type="Texture2D" uid="uid://k618jfujf301" path="res://CalmnessBar/progress.png" id="3_jupn7"]
 
 [node name="panic_minigame_UI" type="Control" unique_id=1630402023]
 layout_mode = 3
@@ -21,26 +11,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=300204637]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 183.0
-offset_top = -14.0
-offset_right = 551.0
-offset_bottom = 13.0
-grow_horizontal = 2
-grow_vertical = 2
-rotation = -3.1415927
-theme_override_styles/background = SubResource("StyleBoxFlat_r5l72")
-theme_override_styles/fill = SubResource("StyleBoxFlat_50ct6")
-max_value = 10.0
-fill_mode = 1
-show_percentage = false
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1792155316]
 layout_mode = 1
@@ -57,3 +27,16 @@ grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
 stretch_mode = 6
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1124399460]
+layout_mode = 0
+offset_left = 384.0
+offset_top = 303.0
+offset_right = 512.0
+offset_bottom = 343.0
+scale = Vector2(3, 1.661)
+max_value = 10.0
+texture_under = ExtResource("1_mhr1k")
+texture_over = ExtResource("2_8tyuj")
+texture_progress = ExtResource("3_jupn7")
+texture_progress_offset = Vector2(4.5, 4.5)

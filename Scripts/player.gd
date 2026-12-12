@@ -10,6 +10,14 @@ var cam_sen = 0.3
 @onready var panic_minigame = $Panic_Minigame
 @onready var stamina_bar = $Stamina_Interface/ProgressBar
 @onready var collision_shape = $CollisionShape3D
+@onready var pill_counter = $"UI/Pill counter/TextureRect"
+@onready var bottle_0 = preload("res://PillCounter/bottle_0.png")
+@onready var bottle_1 = preload("res://PillCounter/bottle_1.png")
+@onready var bottle_2 = preload("res://PillCounter/bottle_2.png")
+@onready var bottle_3 = preload("res://PillCounter/bottle_3.png")
+@onready var bottle_4 = preload("res://PillCounter/bottle_4.png")
+@onready var bottle_5 = preload("res://PillCounter/bottle_5.png")
+var pills = 0
 var is_crouching = false
 var crouch_speed = 1
 var stamina_drain = 10
@@ -32,6 +40,7 @@ func _ready():
 	stamina_bar.visible = false
 	stamina_bar.value = 100
 	is_crouching = false
+	pill_counter.texture = bottle_0
 
 func _input(event):
 	if event is InputEventMouseMotion:
@@ -109,21 +118,31 @@ func _process(delta):
 		
 	if raycast.is_colliding():
 		var object = raycast.get_collider()
-		if object.get_child_count() > 0:
-			var area = object.get_child(0)
 		
-			if area.is_in_group("Pickables"):
-				if panic_minigame.active == true:
+		if object.get_parent().is_in_group("Pickables"):
+			if panic_minigame.active == true:
 					indicator_something.visible = false
-				else:
-					indicator_something.visible = true
-					if Input.is_action_just_pressed("Interact"):
-						object.queue_free()
-						insanity = max(insanity - 2, 0)
-						heart.insanity = insanity
-				
 			else:
-				indicator_something.visible = false
+				indicator_something.visible = true
+				if Input.is_action_just_pressed("Interact"):
+					object.get_parent().queue_free()
+					pills += 1
+					insanity = max(insanity - 2, 0)
+					heart.insanity = insanity
+					
+					if pills == 1:
+						pill_counter.texture = bottle_1
+					elif pills == 2:
+						pill_counter.texture = bottle_2
+					elif pills == 3:
+						pill_counter.texture = bottle_3
+					elif pills == 4:
+						pill_counter.texture = bottle_4
+					elif pills == 5:
+						pill_counter.texture = bottle_5
+				
+		else:
+			indicator_something.visible = false
 	else:
 		indicator_something.visible = false
 		
