@@ -100,12 +100,13 @@ func _physics_process(delta):
 	else:
 		velocity.x = direction.x * crouch_speed
 		velocity.z = direction.z * crouch_speed
-
 	
 	velocity.y -= gravity * delta
 	
-	
 	move_and_slide()
+	
+	if get_slide_collision_count() > 0:
+		print("Collision detected!")
 	
 func _process(delta):
 	if is_in_11 == false:

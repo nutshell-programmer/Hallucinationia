@@ -1,0 +1,798 @@
+[gd_scene format=4 uid="uid://cpf2cmal4hc4e"]
+
+[ext_resource type="Texture2D" uid="uid://cy15i0s8ufrqn" path="res://geometry/floorMarble_albedo.png" id="1_kjvky"]
+[ext_resource type="Texture2D" uid="uid://dw7s73bjuohpc" path="res://geometry/floorMarble_roughness.png" id="2_0l6dv"]
+[ext_resource type="Texture2D" uid="uid://c3aw7po6miuhw" path="res://geometry/wallDoorMarble_albedo.png" id="3_k3v7f"]
+[ext_resource type="Texture2D" uid="uid://c23qam1g668ox" path="res://geometry/wallDoorMarble_roughness.png" id="4_q8yd6"]
+[ext_resource type="Texture2D" uid="uid://cribxscdbv8t5" path="res://geometry/wallMarble_albedo.png" id="5_fl8vv"]
+[ext_resource type="PackedScene" uid="uid://loovgc3hlnw7" path="res://Scenes/player.tscn" id="5_vy7fe"]
+[ext_resource type="Texture2D" uid="uid://d2i0kfdrhf8o8" path="res://geometry/wallMarble_roughness.png" id="6_umavc"]
+[ext_resource type="Texture2D" uid="uid://dhelx3daq6pa3" path="res://geometry/archMarble_albedo.png" id="7_shbcp"]
+[ext_resource type="Texture2D" uid="uid://dbu2ohube2ni4" path="res://geometry/archMarble_roughness.png" id="8_qj8ql"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2fkgk"]
+resource_name = "floorMarble"
+cull_mode = 2
+albedo_texture = ExtResource("1_kjvky")
+metallic_texture = ExtResource("2_0l6dv")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_0l6dv")
+roughness_texture_channel = 1
+texture_filter = 2
+metadata/extras = {
+"yp": {
+"active_ypaint_node": "",
+"expand_content": 0.0
+}
+}
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_he076"]
+_surfaces = [{
+"aabb": AABB(-2, 0.05, -2, 4, 1e-05, 4),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "floorMarble",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP//AAD//wAAAAAAAP//AAD//wAAAAAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_toauu"]
+resource_name = "floorMarble_Plane_088"
+_surfaces = [{
+"aabb": AABB(-2, 0.05, -2, 4, 1e-05, 4),
+"attribute_data": PackedByteArray("//8AAAAA//8AAAAA/////w=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_2fkgk"),
+"name": "floorMarble",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP///////wAAAAD/////AAD/////AAAAAAAA////f/+//3//v/9//7//f/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_he076")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_kjvky"]
+data = PackedVector3Array(-2, 0.049999997, 2, 2, 0.049999997, -2, 2, 0.049999997, 2, -2, 0.049999997, 2, -2, 0.049999997, -2, 2, 0.049999997, -2)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_0l6dv"]
+data = PackedVector3Array(-2, 0.049999997, 2, 2, 0.049999997, -2, 2, 0.049999997, 2, -2, 0.049999997, 2, -2, 0.049999997, -2, 2, 0.049999997, -2)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_k3v7f"]
+data = PackedVector3Array(-2, 0.049999997, 2, 2, 0.049999997, -2, 2, 0.049999997, 2, -2, 0.049999997, 2, -2, 0.049999997, -2, 2, 0.049999997, -2)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_q8yd6"]
+data = PackedVector3Array(-2, 0.049999997, 2, 2, 0.049999997, -2, 2, 0.049999997, 2, -2, 0.049999997, 2, -2, 0.049999997, -2, 2, 0.049999997, -2)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_fl8vv"]
+data = PackedVector3Array(-2, 0.049999997, 2, 2, 0.049999997, -2, 2, 0.049999997, 2, -2, 0.049999997, 2, -2, 0.049999997, -2, 2, 0.049999997, -2)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_umavc"]
+data = PackedVector3Array(-2, 0.049999997, 2, 2, 0.049999997, -2, 2, 0.049999997, 2, -2, 0.049999997, 2, -2, 0.049999997, -2, 2, 0.049999997, -2)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_shbcp"]
+data = PackedVector3Array(-2, 0.049999997, 2, 2, 0.049999997, -2, 2, 0.049999997, 2, -2, 0.049999997, 2, -2, 0.049999997, -2, 2, 0.049999997, -2)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_qj8ql"]
+data = PackedVector3Array(-2, 0.049999997, 2, 2, 0.049999997, -2, 2, 0.049999997, 2, -2, 0.049999997, 2, -2, 0.049999997, -2, 2, 0.049999997, -2)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_11uyb"]
+data = PackedVector3Array(-2, 0.049999997, 2, 2, 0.049999997, -2, 2, 0.049999997, 2, -2, 0.049999997, 2, -2, 0.049999997, -2, 2, 0.049999997, -2)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_cgaom"]
+data = PackedVector3Array(-2, 0.049999997, 2, 2, 0.049999997, -2, 2, 0.049999997, 2, -2, 0.049999997, 2, -2, 0.049999997, -2, 2, 0.049999997, -2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shyia"]
+resource_name = "wallMarble"
+cull_mode = 2
+albedo_texture = ExtResource("3_k3v7f")
+metallic_texture = ExtResource("4_q8yd6")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("4_q8yd6")
+roughness_texture_channel = 1
+texture_filter = 2
+metadata/extras = {
+"yp": {
+"active_ypaint_node": "",
+"expand_content": 0.0
+}
+}
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_rjlh3"]
+_surfaces = [{
+"aabb": AABB(-2, -8.742277e-08, 1.8999999, 4, 4, 1e-05),
+"format": 34896613377,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAADAAAABAAFAAMABgAAAAIABgACAAcACAAGAAcACAAHAAkACgAGAAgACgALAAYA"),
+"name": "wallMarble",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("erqzqw0DAAD/////DQMAAHq6//8NAwAA//+zqw0DAAB6ugAAAAAAAP//AAAAAAAAhEWzqw0DAACERf//DQMAAAAAs6sNAwAAAAD//w0DAAAAAAAAAAAAAIRFAAAAAAAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_xpgjf"]
+resource_name = "wallDoorMarble_Plane_110"
+_surfaces = [{
+"aabb": AABB(-2, -8.742277e-08, 1.8999999, 4, 4, 1e-05),
+"attribute_data": PackedByteArray("h0VNVAYABgCHRQYABgBNVIdF+P8GAPj/d7pNVHe6BgD4/01U+P8GAPj/+P93uvj/"),
+"format": 34896613399,
+"index_count": 30,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAADAAAABAAFAAMABgAAAAIABgACAAcACAAGAAcACAAHAAkACgAGAAgACgALAAYA"),
+"material": SubResource("StandardMaterial3D_shyia"),
+"name": "wallMarble",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("erqzqw0D////////DQP//3q6//8NA/////+zqw0D//96ugAAAAD/////AAAAAP//hEWzqw0D//+ERf//DQP//wAAs6sNA///AAD//w0D//8AAAAAAAD//4RFAAAAAP///3////9/////f////3////9//v//f/7//3////9/////f/7//3/+//9//v//f/7/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_rjlh3")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_4wfvm"]
+data = PackedVector3Array(0.9137, 2.6827998, 1.9, 2, 4, 1.9, 0.9137, 4, 1.9, 0.9137, 2.6827998, 1.9, 2, 2.6827998, 1.9, 2, 4, 1.9, 0.9137, 0, 1.9, 2, 2.6827998, 1.9, 0.9137, 2.6827998, 1.9, 0.9137, 0, 1.9, 2, 0, 1.9, 2, 2.6827998, 1.9, -0.9138, 2.6827998, 1.9, 0.9137, 2.6827998, 1.9, 0.9137, 4, 1.9, -0.9138, 2.6827998, 1.9, 0.9137, 4, 1.9, -0.9138, 4, 1.9, -2, 2.6827998, 1.9, -0.9138, 2.6827998, 1.9, -0.9138, 4, 1.9, -2, 2.6827998, 1.9, -0.9138, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, -0.9138, 2.6827998, 1.9, -2, 2.6827998, 1.9, -2, 0, 1.9, -0.9138, 0, 1.9, -0.9138, 2.6827998, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_c55dp"]
+data = PackedVector3Array(0.9137, 2.6827998, 1.9, 2, 4, 1.9, 0.9137, 4, 1.9, 0.9137, 2.6827998, 1.9, 2, 2.6827998, 1.9, 2, 4, 1.9, 0.9137, 0, 1.9, 2, 2.6827998, 1.9, 0.9137, 2.6827998, 1.9, 0.9137, 0, 1.9, 2, 0, 1.9, 2, 2.6827998, 1.9, -0.9138, 2.6827998, 1.9, 0.9137, 2.6827998, 1.9, 0.9137, 4, 1.9, -0.9138, 2.6827998, 1.9, 0.9137, 4, 1.9, -0.9138, 4, 1.9, -2, 2.6827998, 1.9, -0.9138, 2.6827998, 1.9, -0.9138, 4, 1.9, -2, 2.6827998, 1.9, -0.9138, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, -0.9138, 2.6827998, 1.9, -2, 2.6827998, 1.9, -2, 0, 1.9, -0.9138, 0, 1.9, -0.9138, 2.6827998, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_1xqxo"]
+data = PackedVector3Array(0.9137, 2.6827998, 1.9, 2, 4, 1.9, 0.9137, 4, 1.9, 0.9137, 2.6827998, 1.9, 2, 2.6827998, 1.9, 2, 4, 1.9, 0.9137, 0, 1.9, 2, 2.6827998, 1.9, 0.9137, 2.6827998, 1.9, 0.9137, 0, 1.9, 2, 0, 1.9, 2, 2.6827998, 1.9, -0.9138, 2.6827998, 1.9, 0.9137, 2.6827998, 1.9, 0.9137, 4, 1.9, -0.9138, 2.6827998, 1.9, 0.9137, 4, 1.9, -0.9138, 4, 1.9, -2, 2.6827998, 1.9, -0.9138, 2.6827998, 1.9, -0.9138, 4, 1.9, -2, 2.6827998, 1.9, -0.9138, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, -0.9138, 2.6827998, 1.9, -2, 2.6827998, 1.9, -2, 0, 1.9, -0.9138, 0, 1.9, -0.9138, 2.6827998, 1.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hbgy4"]
+resource_name = "wallMarble"
+cull_mode = 2
+albedo_texture = ExtResource("5_fl8vv")
+metallic_texture = ExtResource("6_umavc")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("6_umavc")
+roughness_texture_channel = 1
+texture_filter = 2
+metadata/extras = {
+"yp": {
+"active_ypaint_node": "",
+"expand_content": 0.0
+}
+}
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_v5xip"]
+_surfaces = [{
+"aabb": AABB(-2, -8.742277e-08, 1.8999999, 4, 4, 1e-05),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "wallMarble",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAAAAD/////DQMAAAAA//8NAwAA//8AAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_g8hj0"]
+resource_name = "wallMarble_Plane_079"
+_surfaces = [{
+"aabb": AABB(-2, -8.742277e-08, 1.8999999, 4, 4, 1e-05),
+"attribute_data": PackedByteArray("+P/4/wYABgD4/wYABgD4/w=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_hbgy4"),
+"name": "wallMarble",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAA////////DQP//wAA//8NA/////8AAAAA////f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_v5xip")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_vy7fe"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_kf312"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_n3jyx"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_6kvi6"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_k7p41"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_bn3um"]
+data = PackedVector3Array(0.9137, 2.6827998, 1.9, 2, 4, 1.9, 0.9137, 4, 1.9, 0.9137, 2.6827998, 1.9, 2, 2.6827998, 1.9, 2, 4, 1.9, 0.9137, 0, 1.9, 2, 2.6827998, 1.9, 0.9137, 2.6827998, 1.9, 0.9137, 0, 1.9, 2, 0, 1.9, 2, 2.6827998, 1.9, -0.9138, 2.6827998, 1.9, 0.9137, 2.6827998, 1.9, 0.9137, 4, 1.9, -0.9138, 2.6827998, 1.9, 0.9137, 4, 1.9, -0.9138, 4, 1.9, -2, 2.6827998, 1.9, -0.9138, 2.6827998, 1.9, -0.9138, 4, 1.9, -2, 2.6827998, 1.9, -0.9138, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, -0.9138, 2.6827998, 1.9, -2, 2.6827998, 1.9, -2, 0, 1.9, -0.9138, 0, 1.9, -0.9138, 2.6827998, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_jtd6f"]
+data = PackedVector3Array(0.9137, 2.6827998, 1.9, 2, 4, 1.9, 0.9137, 4, 1.9, 0.9137, 2.6827998, 1.9, 2, 2.6827998, 1.9, 2, 4, 1.9, 0.9137, 0, 1.9, 2, 2.6827998, 1.9, 0.9137, 2.6827998, 1.9, 0.9137, 0, 1.9, 2, 0, 1.9, 2, 2.6827998, 1.9, -0.9138, 2.6827998, 1.9, 0.9137, 2.6827998, 1.9, 0.9137, 4, 1.9, -0.9138, 2.6827998, 1.9, 0.9137, 4, 1.9, -0.9138, 4, 1.9, -2, 2.6827998, 1.9, -0.9138, 2.6827998, 1.9, -0.9138, 4, 1.9, -2, 2.6827998, 1.9, -0.9138, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, -0.9138, 2.6827998, 1.9, -2, 2.6827998, 1.9, -2, 0, 1.9, -0.9138, 0, 1.9, -0.9138, 2.6827998, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_r2vnm"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_56pte"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_86jnc"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_cs2d0"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_gawbe"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_i18uy"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_yh8vq"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_pkkun"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_k4c5v"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_sypm1"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_17g22"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_cgfd5"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_8ukjo"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_a0v7u"]
+data = PackedVector3Array(-2, 0, 1.9, 2, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, 2, 0, 1.9, 2, 4, 1.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dcs3w"]
+resource_name = "wallMarble"
+cull_mode = 2
+albedo_texture = ExtResource("7_shbcp")
+metallic_texture = ExtResource("8_qj8ql")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("8_qj8ql")
+roughness_texture_channel = 1
+texture_filter = 2
+metadata/extras = {
+"yp": {
+"active_ypaint_node": "",
+"expand_content": 0.0
+}
+}
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_5q7vf"]
+_surfaces = [{
+"aabb": AABB(-2, -8.742277e-08, 1.8999999, 4, 4, 0.10000038),
+"format": 34896613377,
+"index_count": 108,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAMABAADAAAAAAAGAAQAAAAHAAYACAAAAAIACAAHAAAACAACAAkACAAKAAcACQALAAgACwAKAAgACQAMAAsACwANAAoADAAOAAsADgANAAsADAAPAA4ADgAQAA0ADwARAA4AEQAQAA4ADwASABEAEQATABAAEgAUABEAFAATABEAEgAVABQAFAAWABMAFwAUABUAFwAWABQAFwAVABgAFwAZABYAGgAXABgAGgAYABsAHAAXABoAHAAdABcAHQAZABcAHQAeABkA"),
+"name": "wallMarble",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 31,
+"vertex_data": PackedByteArray("sdVHqQAAAAD/////AAAAALHV//8AAAAA//9HqQAAAACx1QAAAAAAAP//AAAAAAAAsdUAAP7/AACx1Uep/v8AAAbGa8oAAAAABsb//wAAAAAGxmvK//8AAAKeT+IAAAAAAp7//wAAAAACnk/i//8AAP9/pecAAAAA/3///wAAAAD/f6Xn//8AAPxhT+IAAAAA/GH//wAAAAD8YU/i//8AAPg5a8oAAAAA+Dn//wAAAAD4OWvK//8AAE0qR6kAAAAATSr//wAAAABNKkep/v8AAAAAR6kAAAAAAAD//wAAAAAAAAAAAAAAAE0qAAAAAAAATSoAAP7/AAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_rxi8h"]
+resource_name = "archMarble_Plane_252"
+_surfaces = [{
+"aabb": AABB(-2, -8.742277e-08, 1.8999999, 4, 4, 0.10000038),
+"attribute_data": PackedByteArray("TSq3VgAAAABNKgAAAAC3Vk0q/v8AAP7/+DmTNfg5AAD8Ya8d/GEAAP9/WRj/fwAAAp6vHQKeAAAGxpM1BsYAALHVt1ax1QAA/v+3Vv7/AAD+////sdX//2Znqm4FYT1AZmc9QAVhqm5mZ94hBWE9QGZnPUAFYd4hKopZV8mD/v8qiv7/yYNZV2ZnMJMFYapuZmeqbgVhMJNmZ6puBWEwk2ZnMJMFYapuZmc9QAVh3iFmZ94hBWE9QGZnPUAFYapuZmeqbgVhPUAqiv//yYNZVyqKWVfJg///"),
+"format": 34896613399,
+"index_count": 108,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAADAAAABAAFAAMABgAAAAIABgACAAcABwAIAAYABwAJAAgACQAKAAgACQALAAoACwAMAAoACwANAAwADQAOAAwADQAPAA4AEAAOAA8AEAAPABEAEgAQABEAEgARABMAFAAQABIAFAAVABAAFgAXABgAFgAZABcAGgAbABwAGgAdABsAHgAfACAAHgAhAB8AIgAjACQAIgAlACMAJgAnACgAJgApACcAKgArACwAKgAtACsALgAvADAALgAxAC8AMgAzADQAMgA1ADMA"),
+"material": SubResource("StandardMaterial3D_dcs3w"),
+"name": "wallMarble",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 54,
+"vertex_data": PackedByteArray("sdVHqQAA////////AAD//7HV//8AAP////9HqQAA//+x1QAAAAD/////AAAAAP//BsZrygAA//8Gxv//AAD//wKeT+IAAP//Ap7//wAA////f6XnAAD///9///8AAP///GFP4gAA///8Yf//AAD///g5a8oAAP//+Dn//wAA//9NKkepAAD//00q//8AAP//AABHqQAA//8AAP//AAD//wAAAAAAAP//TSoAAAAA///4OWvKAAAGyvxhT+L//wbK/GFP4gAABsr4OWvK//8Gyv9/pecAAGkmAp5P4v//aSYCnk/iAABpJv9/pef//2kmsdVHqQAAAACx1QAA/v8AALHVAAAAAAAAsdVHqf7/AABNKkepAAD0wfg5a8r///TB+DlrygAA9MFNKkep/v/0wQbGa8oAAKwMsdVHqf7/rAyx1UepAACsDAbGa8r//6wM/GFP4gAAUdH/f6Xn//9R0f9/pecAAFHR/GFP4v//UdECnk/iAAAOHQbGa8r//w4dBsZrygAADh0Cnk/i//8OHU0qAAAAAP+/TSpHqf7//79NKkepAAD/v00qAAD+//+//3/+//9/////f////3/+//9/////f////3////9//v//f/7//3/+//9//v//f/7//3/+//9//v//f/7//3/+//9/////f/7//3////9//v//f////3////hdDUT4XQ1E+F0NRPhdDUTkUjVa5FI1WuRSNVrkUjVa/z//f/8//3//P/9//z//fypsqicqbKonKmyqJypsqid1RhRzdUYUc3VGFHN1RhRz6lcpUOpXKVDqVylQ6lcpUCVOs2MlTrNjJU6zYyVOs2P/fwAA/38AAP9/AAD/fwAA")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_5q7vf")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_4bwe5"]
+data = PackedVector3Array(1.339, 2.645, 1.9, 2, 4, 1.9, 1.339, 4, 1.9, 1.339, 2.645, 1.9, 2, 2.645, 1.9, 2, 4, 1.9, 1.339, 0, 1.9, 2, 2.645, 1.9, 1.339, 2.645, 1.9, 1.339, 0, 1.9, 2, 0, 1.9, 2, 2.645, 1.9, 1.0942, 3.1627998, 1.9, 1.339, 2.645, 1.9, 1.339, 4, 1.9, 1.0942, 3.1627998, 1.9, 1.339, 4, 1.9, 1.0942, 4, 1.9, 1.0942, 4, 1.9, 0.4689, 3.5361, 1.9, 1.0942, 3.1627998, 1.9, 1.0942, 4, 1.9, 0.4689, 4, 1.9, 0.4689, 3.5361, 1.9, 0.4689, 4, 1.9, 0, 3.6195, 1.9, 0.4689, 3.5361, 1.9, 0.4689, 4, 1.9, 0, 4, 1.9, 0, 3.6195, 1.9, 0, 4, 1.9, -0.46899998, 3.5361, 1.9, 0, 3.6195, 1.9, 0, 4, 1.9, -0.46899998, 4, 1.9, -0.46899998, 3.5361, 1.9, -0.46899998, 4, 1.9, -1.0942, 3.1627998, 1.9, -0.46899998, 3.5361, 1.9, -0.46899998, 4, 1.9, -1.0942, 4, 1.9, -1.0942, 3.1627998, 1.9, -1.339, 2.645, 1.9, -1.0942, 3.1627998, 1.9, -1.0942, 4, 1.9, -1.339, 2.645, 1.9, -1.0942, 4, 1.9, -1.339, 4, 1.9, -2, 2.645, 1.9, -1.339, 2.645, 1.9, -1.339, 4, 1.9, -2, 2.645, 1.9, -1.339, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, -1.339, 2.645, 1.9, -2, 2.645, 1.9, -2, 0, 1.9, -1.339, 0, 1.9, -1.339, 2.645, 1.9, -1.0942, 3.1627998, 1.9, -0.46899998, 3.5361, 2, -0.46899998, 3.5361, 1.9, -1.0942, 3.1627998, 1.9, -1.0942, 3.1627998, 2, -0.46899998, 3.5361, 2, 0, 3.6195, 1.9, 0.4689, 3.5361, 2, 0.4689, 3.5361, 1.9, 0, 3.6195, 1.9, 0, 3.6195, 2, 0.4689, 3.5361, 2, 1.339, 2.645, 1.9, 1.339, 0, 2, 1.339, 0, 1.9, 1.339, 2.645, 1.9, 1.339, 2.645, 2, 1.339, 0, 2, -1.339, 2.645, 1.9, -1.0942, 3.1627998, 2, -1.0942, 3.1627998, 1.9, -1.339, 2.645, 1.9, -1.339, 2.645, 2, -1.0942, 3.1627998, 2, 1.0942, 3.1627998, 1.9, 1.339, 2.645, 2, 1.339, 2.645, 1.9, 1.0942, 3.1627998, 1.9, 1.0942, 3.1627998, 2, 1.339, 2.645, 2, -0.46899998, 3.5361, 1.9, 0, 3.6195, 2, 0, 3.6195, 1.9, -0.46899998, 3.5361, 1.9, -0.46899998, 3.5361, 2, 0, 3.6195, 2, 0.4689, 3.5361, 1.9, 1.0942, 3.1627998, 2, 1.0942, 3.1627998, 1.9, 0.4689, 3.5361, 1.9, 0.4689, 3.5361, 2, 1.0942, 3.1627998, 2, -1.339, 0, 1.9, -1.339, 2.645, 2, -1.339, 2.645, 1.9, -1.339, 0, 1.9, -1.339, 0, 2, -1.339, 2.645, 2)
+
+[node name="House" type="Node3D" unique_id=635431303]
+
+[node name="floorMarble2" type="Node3D" parent="." unique_id=822199143]
+transform = Transform3D(3.1929405, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="floorMarble" type="MeshInstance3D" parent="floorMarble2" unique_id=806876287]
+mesh = SubResource("ArrayMesh_toauu")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="floorMarble_col" type="StaticBody3D" parent="floorMarble2/floorMarble" unique_id=532070529]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floorMarble2/floorMarble/floorMarble_col" unique_id=521253820]
+shape = SubResource("ConcavePolygonShape3D_kjvky")
+
+[node name="floorMarble8" type="Node3D" parent="." unique_id=1954762528]
+transform = Transform3D(3.1929405, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.9906669)
+
+[node name="floorMarble" type="MeshInstance3D" parent="floorMarble8" unique_id=2070882268]
+mesh = SubResource("ArrayMesh_toauu")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="floorMarble_col" type="StaticBody3D" parent="floorMarble8/floorMarble" unique_id=1305366614]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floorMarble8/floorMarble/floorMarble_col" unique_id=898985816]
+shape = SubResource("ConcavePolygonShape3D_0l6dv")
+
+[node name="floorMarble3" type="Node3D" parent="." unique_id=987961535]
+transform = Transform3D(0.44369572, 0, 0, 0, 1, 0, 0, 0, 2.464022, 0, 0, -6.8808475)
+
+[node name="floorMarble" type="MeshInstance3D" parent="floorMarble3" unique_id=739903501]
+mesh = SubResource("ArrayMesh_toauu")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="floorMarble_col" type="StaticBody3D" parent="floorMarble3/floorMarble" unique_id=2080169923]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floorMarble3/floorMarble/floorMarble_col" unique_id=831566893]
+shape = SubResource("ConcavePolygonShape3D_k3v7f")
+
+[node name="floorMarble4" type="Node3D" parent="." unique_id=1263076598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8821287, 0, -3.9426727)
+
+[node name="floorMarble" type="MeshInstance3D" parent="floorMarble4" unique_id=921113384]
+mesh = SubResource("ArrayMesh_toauu")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="floorMarble_col" type="StaticBody3D" parent="floorMarble4/floorMarble" unique_id=1362921750]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floorMarble4/floorMarble/floorMarble_col" unique_id=389550293]
+shape = SubResource("ConcavePolygonShape3D_q8yd6")
+
+[node name="floorMarble5" type="Node3D" parent="." unique_id=1259274236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8821287, 0, -7.9240193)
+
+[node name="floorMarble" type="MeshInstance3D" parent="floorMarble5" unique_id=1073171956]
+mesh = SubResource("ArrayMesh_toauu")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="floorMarble_col" type="StaticBody3D" parent="floorMarble5/floorMarble" unique_id=1032762892]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floorMarble5/floorMarble/floorMarble_col" unique_id=1527210714]
+shape = SubResource("ConcavePolygonShape3D_fl8vv")
+
+[node name="floorMarble6" type="Node3D" parent="." unique_id=20283738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8298273, 0, -3.9426727)
+
+[node name="floorMarble" type="MeshInstance3D" parent="floorMarble6" unique_id=294295266]
+mesh = SubResource("ArrayMesh_toauu")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="floorMarble_col" type="StaticBody3D" parent="floorMarble6/floorMarble" unique_id=2015689370]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floorMarble6/floorMarble/floorMarble_col" unique_id=1659972364]
+shape = SubResource("ConcavePolygonShape3D_umavc")
+
+[node name="floorMarble7" type="Node3D" parent="." unique_id=1410010099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.83, 0, -7.924)
+
+[node name="floorMarble" type="MeshInstance3D" parent="floorMarble7" unique_id=69341379]
+mesh = SubResource("ArrayMesh_toauu")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="floorMarble_col" type="StaticBody3D" parent="floorMarble7/floorMarble" unique_id=935157762]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floorMarble7/floorMarble/floorMarble_col" unique_id=1390065891]
+shape = SubResource("ConcavePolygonShape3D_shbcp")
+
+[node name="floorMarble9" type="Node3D" parent="." unique_id=769211517]
+transform = Transform3D(1.5559353, 0, 0, 0, 1, 0, 0, 0, 2.273035, 0, 0, 10.497512)
+
+[node name="floorMarble" type="MeshInstance3D" parent="floorMarble9" unique_id=992947941]
+mesh = SubResource("ArrayMesh_toauu")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="floorMarble_col" type="StaticBody3D" parent="floorMarble9/floorMarble" unique_id=407986265]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floorMarble9/floorMarble/floorMarble_col" unique_id=246179225]
+shape = SubResource("ConcavePolygonShape3D_qj8ql")
+
+[node name="floorMarble11" type="Node3D" parent="." unique_id=1417243737]
+transform = Transform3D(1.5559353, 0, 0, 0, 1, 0, 0, 0, 2.273035, -6.2161794, 0, 10.497512)
+
+[node name="floorMarble" type="MeshInstance3D" parent="floorMarble11" unique_id=1923991249]
+mesh = SubResource("ArrayMesh_toauu")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="floorMarble_col" type="StaticBody3D" parent="floorMarble11/floorMarble" unique_id=346831219]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floorMarble11/floorMarble/floorMarble_col" unique_id=1552860252]
+shape = SubResource("ConcavePolygonShape3D_11uyb")
+
+[node name="floorMarble10" type="Node3D" parent="." unique_id=1080277921]
+transform = Transform3D(1.5559353, 0, 0, 0, 1, 0, 0, 0, 2.273035, 6.123717, 0, 10.497512)
+
+[node name="floorMarble" type="MeshInstance3D" parent="floorMarble10" unique_id=41568465]
+mesh = SubResource("ArrayMesh_toauu")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="floorMarble_col" type="StaticBody3D" parent="floorMarble10/floorMarble" unique_id=1104365460]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floorMarble10/floorMarble/floorMarble_col" unique_id=239907787]
+shape = SubResource("ConcavePolygonShape3D_cgaom")
+
+[node name="wallDoorMarble2" type="Node3D" parent="." unique_id=1420899878]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.476906, 0.032, 1.9792471)
+
+[node name="wallDoorMarble" type="MeshInstance3D" parent="wallDoorMarble2" unique_id=2030576199]
+mesh = SubResource("ArrayMesh_xpgjf")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallDoorMarble_col" type="StaticBody3D" parent="wallDoorMarble2/wallDoorMarble" unique_id=292863954]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallDoorMarble2/wallDoorMarble/wallDoorMarble_col" unique_id=1209444735]
+shape = SubResource("ConcavePolygonShape3D_4wfvm")
+
+[node name="wallDoorMarble3" type="Node3D" parent="." unique_id=1572351655]
+transform = Transform3D(-4.2883237e-08, 0, -1, 0, 1, 0, 0.98105407, 0, -4.371139e-08, 1.0876598, 0.032, -3.9939718)
+
+[node name="wallDoorMarble" type="MeshInstance3D" parent="wallDoorMarble3" unique_id=1337476737]
+mesh = SubResource("ArrayMesh_xpgjf")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallDoorMarble_col" type="StaticBody3D" parent="wallDoorMarble3/wallDoorMarble" unique_id=1824250136]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallDoorMarble3/wallDoorMarble/wallDoorMarble_col" unique_id=1967344214]
+shape = SubResource("ConcavePolygonShape3D_c55dp")
+
+[node name="wallDoorMarble4" type="Node3D" parent="." unique_id=2078585838]
+transform = Transform3D(-4.2883237e-08, 0, -1, 0, 1, 0, 0.98105407, 0, -4.371139e-08, 1.0876598, 0.032, -7.9067583)
+
+[node name="wallDoorMarble" type="MeshInstance3D" parent="wallDoorMarble4" unique_id=1368259959]
+mesh = SubResource("ArrayMesh_xpgjf")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallDoorMarble_col" type="StaticBody3D" parent="wallDoorMarble4/wallDoorMarble" unique_id=269967874]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallDoorMarble4/wallDoorMarble/wallDoorMarble_col" unique_id=1542145136]
+shape = SubResource("ConcavePolygonShape3D_1xqxo")
+
+[node name="wallMarble2" type="Node3D" parent="." unique_id=489856926]
+transform = Transform3D(1.40247, 0, 0, 0, 1, 0, 0, 0, 1, -3.6016612, 0, -3.9248614)
+
+[node name="wallMarble" type="MeshInstance3D" parent="wallMarble2" unique_id=400958788]
+mesh = SubResource("ArrayMesh_g8hj0")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wallMarble2/wallMarble" unique_id=1618748682]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble2/wallMarble/StaticBody3D" unique_id=61547351]
+shape = SubResource("ConcavePolygonShape3D_vy7fe")
+
+[node name="wallMarble_col" type="StaticBody3D" parent="wallMarble2/wallMarble" unique_id=1050869079]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble2/wallMarble/wallMarble_col" unique_id=1324560871]
+shape = SubResource("ConcavePolygonShape3D_kf312")
+
+[node name="wallMarble7" type="Node3D" parent="." unique_id=1779773669]
+transform = Transform3D(1.40247, 0, 0, 0, 1, 0, 0, 0, 1, -3.6016612, 0, -11.80467)
+
+[node name="wallMarble" type="MeshInstance3D" parent="wallMarble7" unique_id=277786089]
+mesh = SubResource("ArrayMesh_g8hj0")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallMarble_col" type="StaticBody3D" parent="wallMarble7/wallMarble" unique_id=915962185]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble7/wallMarble/wallMarble_col" unique_id=591546601]
+shape = SubResource("ConcavePolygonShape3D_n3jyx")
+
+[node name="wallMarble8" type="Node3D" parent="." unique_id=187960242]
+transform = Transform3D(1.40247, 0, 0, 0, 1, 0, 0, 0, 1, -3.6016612, 0, -7.8247023)
+
+[node name="wallMarble" type="MeshInstance3D" parent="wallMarble8" unique_id=169514236]
+mesh = SubResource("ArrayMesh_g8hj0")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallMarble_col" type="StaticBody3D" parent="wallMarble8/wallMarble" unique_id=1813042462]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble8/wallMarble/wallMarble_col" unique_id=1770659484]
+shape = SubResource("ConcavePolygonShape3D_6kvi6")
+
+[node name="wallMarble6" type="Node3D" parent="." unique_id=2000944918]
+transform = Transform3D(-8.853957e-08, 0, 1, 0, 1, 0, -2.0255494, 0, -4.371139e-08, -6.570755, 0, -6.0835924)
+
+[node name="wallMarble" type="MeshInstance3D" parent="wallMarble6" unique_id=366613174]
+mesh = SubResource("ArrayMesh_g8hj0")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallMarble_col" type="StaticBody3D" parent="wallMarble6/wallMarble" unique_id=1844929013]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble6/wallMarble/wallMarble_col" unique_id=1306251327]
+shape = SubResource("ConcavePolygonShape3D_k7p41")
+
+[node name="wallDoorMarble5" type="Node3D" parent="." unique_id=77056575]
+transform = Transform3D(1.286497e-07, 0, 1, 0, 1, 0, -0.98105407, 0, 1.3113416e-07, -1.0681136, 0.021192487, -7.8836083)
+
+[node name="wallDoorMarble" type="MeshInstance3D" parent="wallDoorMarble5" unique_id=283995867]
+mesh = SubResource("ArrayMesh_xpgjf")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallDoorMarble_col" type="StaticBody3D" parent="wallDoorMarble5/wallDoorMarble" unique_id=1546282854]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallDoorMarble5/wallDoorMarble/wallDoorMarble_col" unique_id=666701276]
+shape = SubResource("ConcavePolygonShape3D_bn3um")
+
+[node name="wallDoorMarble6" type="Node3D" parent="." unique_id=1743394600]
+transform = Transform3D(1.286497e-07, 0, 1, 0, 1, 0, -0.98105407, 0, 1.3113416e-07, -1.0681138, 0.021192487, -3.9708226)
+
+[node name="wallDoorMarble" type="MeshInstance3D" parent="wallDoorMarble6" unique_id=2114169922]
+mesh = SubResource("ArrayMesh_xpgjf")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallDoorMarble_col" type="StaticBody3D" parent="wallDoorMarble6/wallDoorMarble" unique_id=2000218518]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallDoorMarble6/wallDoorMarble/wallDoorMarble_col" unique_id=561780628]
+shape = SubResource("ConcavePolygonShape3D_jtd6f")
+
+[node name="wallMarble9" type="Node3D" parent="." unique_id=364841776]
+transform = Transform3D(-2.235204, 0, 8.742277e-08, 0, 1, 0, -1.9540772e-07, 0, -0.99999994, 3.6212082, -0.010807514, -7.952719)
+
+[node name="wallMarble" type="MeshInstance3D" parent="wallMarble9" unique_id=283489142]
+mesh = SubResource("ArrayMesh_g8hj0")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallMarble_col" type="StaticBody3D" parent="wallMarble9/wallMarble" unique_id=685891050]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble9/wallMarble/wallMarble_col" unique_id=1493620826]
+shape = SubResource("ConcavePolygonShape3D_r2vnm")
+
+[node name="wallMarble10" type="Node3D" parent="." unique_id=1964623913]
+transform = Transform3D(-1.40247, 0, 8.742278e-08, 0, 1, 0, -1.2260782e-07, 0, -1, 3.6212063, -0.010807514, -0.07291007)
+
+[node name="wallMarble" type="MeshInstance3D" parent="wallMarble10" unique_id=125145413]
+mesh = SubResource("ArrayMesh_g8hj0")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallMarble_col" type="StaticBody3D" parent="wallMarble10/wallMarble" unique_id=803801570]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble10/wallMarble/wallMarble_col" unique_id=1454082870]
+shape = SubResource("ConcavePolygonShape3D_56pte")
+
+[node name="wallMarble11" type="Node3D" parent="." unique_id=1914619780]
+transform = Transform3D(-1.40247, 0, 8.742278e-08, 0, 1, 0, -1.2260782e-07, 0, -1, 3.6212072, -0.010807514, -4.052878)
+
+[node name="wallMarble" type="MeshInstance3D" parent="wallMarble11" unique_id=143954783]
+mesh = SubResource("ArrayMesh_g8hj0")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallMarble_col" type="StaticBody3D" parent="wallMarble11/wallMarble" unique_id=1090701692]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble11/wallMarble/wallMarble_col" unique_id=190380309]
+shape = SubResource("ConcavePolygonShape3D_86jnc")
+
+[node name="wallMarble12" type="Node3D" parent="." unique_id=846458733]
+transform = Transform3D(-8.2612445e-08, 0, -1, 0, 1, 0, 1.8899522, 0, -4.371139e-08, 6.5903015, -0.010807514, -5.7939878)
+
+[node name="wallMarble" type="MeshInstance3D" parent="wallMarble12" unique_id=918765370]
+mesh = SubResource("ArrayMesh_g8hj0")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallMarble_col" type="StaticBody3D" parent="wallMarble12/wallMarble" unique_id=537169469]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble12/wallMarble/wallMarble_col" unique_id=1987888597]
+shape = SubResource("ConcavePolygonShape3D_cs2d0")
+
+[node name="wallMarble3" type="Node3D" parent="." unique_id=422373969]
+transform = Transform3D(0.81857526, 0, 0, 0, 1, 0, 0, 0, 1, -4.739283, 0, 4.0821404)
+
+[node name="wallMarble" type="MeshInstance3D" parent="wallMarble3" unique_id=357509494]
+mesh = SubResource("ArrayMesh_g8hj0")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallMarble_col" type="StaticBody3D" parent="wallMarble3/wallMarble" unique_id=1797278942]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble3/wallMarble/wallMarble_col" unique_id=2085906397]
+shape = SubResource("ConcavePolygonShape3D_gawbe")
+
+[node name="wallMarble4" type="Node3D" parent="." unique_id=677740782]
+transform = Transform3D(-2.2256005e-08, 0, 1, 0, 1, 0, -0.5091581, 0, -4.371139e-08, -8.258069, 0, 4.984537)
+
+[node name="wallMarble" type="MeshInstance3D" parent="wallMarble4" unique_id=2013585102]
+mesh = SubResource("ArrayMesh_g8hj0")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallMarble_col" type="StaticBody3D" parent="wallMarble4/wallMarble" unique_id=1389949271]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble4/wallMarble/wallMarble_col" unique_id=831172717]
+shape = SubResource("ConcavePolygonShape3D_i18uy")
+
+[node name="wallMarble5" type="Node3D" parent="." unique_id=1448117255]
+transform = Transform3D(-2.2256005e-08, 0, 1, 0, 1, 0, -0.5091581, 0, -4.371139e-08, -8.270749, 0, -1.0320158)
+
+[node name="wallMarble" type="MeshInstance3D" parent="wallMarble5" unique_id=27116188]
+mesh = SubResource("ArrayMesh_g8hj0")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallMarble_col" type="StaticBody3D" parent="wallMarble5/wallMarble" unique_id=1798091363]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble5/wallMarble/wallMarble_col" unique_id=947134149]
+shape = SubResource("ConcavePolygonShape3D_yh8vq")
+
+[node name="wallMarble13" type="Node3D" parent="." unique_id=1825583370]
+transform = Transform3D(-1.15449424e-07, 0, 1, 0, 1, 0, -2.641175, 0, -4.371139e-08, -11.236327, 4.7683716e-07, 11.261457)
+
+[node name="wallMarble" type="MeshInstance3D" parent="wallMarble13" unique_id=717797689]
+mesh = SubResource("ArrayMesh_g8hj0")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallMarble_col" type="StaticBody3D" parent="wallMarble13/wallMarble" unique_id=927299171]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble13/wallMarble/wallMarble_col" unique_id=50115987]
+shape = SubResource("ConcavePolygonShape3D_pkkun")
+
+[node name="wallMarble15" type="Node3D" parent="." unique_id=1921659945]
+transform = Transform3D(3.8509152, 0, 0, 0, 1, 0, 2.0719868e-14, 0, 1, 2.7182508, 4.7683716e-07, 13.08773)
+
+[node name="wallMarble" type="MeshInstance3D" parent="wallMarble15" unique_id=762878211]
+mesh = SubResource("ArrayMesh_g8hj0")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallMarble_col" type="StaticBody3D" parent="wallMarble15/wallMarble" unique_id=744947642]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble15/wallMarble/wallMarble_col" unique_id=731295013]
+shape = SubResource("ConcavePolygonShape3D_k4c5v")
+
+[node name="wallMarble17" type="Node3D" parent="." unique_id=1833672100]
+transform = Transform3D(3.8509152, 0, 0, 0, 1, 0, 2.0719868e-14, 0, 1, 12.271347, 4.7683716e-07, 4.022055)
+
+[node name="wallMarble" type="MeshInstance3D" parent="wallMarble17" unique_id=1074993047]
+mesh = SubResource("ArrayMesh_g8hj0")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallMarble_col" type="StaticBody3D" parent="wallMarble17/wallMarble" unique_id=884283770]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble17/wallMarble/wallMarble_col" unique_id=1493254546]
+shape = SubResource("ConcavePolygonShape3D_sypm1")
+
+[node name="wallMarble18" type="Node3D" parent="." unique_id=695669566]
+transform = Transform3D(3.8509152, 0, 0, 0, 1, 0, 2.0719868e-14, 0, 1, -13.987188, 4.7683716e-07, 4.022055)
+
+[node name="wallMarble" type="MeshInstance3D" parent="wallMarble18" unique_id=1837554399]
+mesh = SubResource("ArrayMesh_g8hj0")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallMarble_col" type="StaticBody3D" parent="wallMarble18/wallMarble" unique_id=2067931571]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble18/wallMarble/wallMarble_col" unique_id=1280614492]
+shape = SubResource("ConcavePolygonShape3D_17g22")
+
+[node name="wallMarble19" type="Node3D" parent="." unique_id=837371379]
+transform = Transform3D(3.8509152, 0, 0, 0, 1, 0, 2.0719868e-14, 0, 1, -12.670523, 4.7683716e-07, 13.099878)
+
+[node name="wallMarble" type="MeshInstance3D" parent="wallMarble19" unique_id=1631847113]
+mesh = SubResource("ArrayMesh_g8hj0")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallMarble_col" type="StaticBody3D" parent="wallMarble19/wallMarble" unique_id=719436146]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble19/wallMarble/wallMarble_col" unique_id=1028557305]
+shape = SubResource("ConcavePolygonShape3D_cgfd5")
+
+[node name="wallMarble14" type="Node3D" parent="." unique_id=1483731120]
+transform = Transform3D(-1.15449424e-07, 0, 1, 0, 1, 0, -2.641175, 0, -4.371139e-08, 7.3269634, 4.7683716e-07, 11.239618)
+
+[node name="wallMarble" type="MeshInstance3D" parent="wallMarble14" unique_id=187913759]
+mesh = SubResource("ArrayMesh_g8hj0")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallMarble_col" type="StaticBody3D" parent="wallMarble14/wallMarble" unique_id=1268636211]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble14/wallMarble/wallMarble_col" unique_id=148037573]
+shape = SubResource("ConcavePolygonShape3D_8ukjo")
+
+[node name="wallMarble16" type="Node3D" parent="." unique_id=419936455]
+transform = Transform3D(-1.15449424e-07, 0, 1, 0, 1, 0, -2.641175, 0, -4.371139e-08, 4.418742, 4.7683716e-07, 0.67651653)
+
+[node name="wallMarble" type="MeshInstance3D" parent="wallMarble16" unique_id=73202908]
+mesh = SubResource("ArrayMesh_g8hj0")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="wallMarble_col" type="StaticBody3D" parent="wallMarble16/wallMarble" unique_id=1133586313]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wallMarble16/wallMarble/wallMarble_col" unique_id=549637392]
+shape = SubResource("ConcavePolygonShape3D_a0v7u")
+
+[node name="archMarble2" type="Node3D" parent="." unique_id=1787105982]
+transform = Transform3D(2.027132, 0, 0, 0, 1, 0, 0, 0, 1, 0.8710623, 0, 4.0609174)
+
+[node name="archMarble" type="MeshInstance3D" parent="archMarble2" unique_id=4035978]
+mesh = SubResource("ArrayMesh_rxi8h")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="archMarble_col" type="StaticBody3D" parent="archMarble2/archMarble" unique_id=1112054889]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="archMarble2/archMarble/archMarble_col" unique_id=691801251]
+shape = SubResource("ConcavePolygonShape3D_4bwe5")
+
+[node name="player" parent="." unique_id=1994899125 instance=ExtResource("5_vy7fe")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11162233, 1.0221798, 1.9542322)
