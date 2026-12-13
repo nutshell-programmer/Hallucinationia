@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dydh6udw7ti1q" path="res://IMG_0412.PNG" id="6_tx1dd"]
 [ext_resource type="Texture2D" uid="uid://b80yehni0x5j4" path="res://IMG_0413.PNG" id="7_gymyn"]
 [ext_resource type="Texture2D" uid="uid://by7f2jnj6cb7d" path="res://IMG_0414.PNG" id="8_pu2lt"]
-[ext_resource type="PackedScene" path="res://Scenes/post_process.tscn" id="9_post"]
+[ext_resource type="PackedScene" uid="uid://cyv8exl6h2hho" path="res://Scenes/post_process.tscn" id="9_post"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 
@@ -40,7 +40,7 @@ metadata/_custom_type_script = "uid://cp06v51rhjmvp"
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_13qdw"]
 
-[node name="player" type="CharacterBody3D" unique_id=1994899125]
+[node name="player" type="CharacterBody3D" unique_id=1994899125 groups=["Player"]]
 script = ExtResource("1_4flbx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2014841655]
@@ -72,7 +72,7 @@ target_position = Vector3(0, 0, -2)
 collide_with_areas = true
 collide_with_bodies = false
 
-[node name="PostProcess" parent="." instance=ExtResource("9_post")]
+[node name="PostProcess" parent="." unique_id=1539321885 instance=ExtResource("9_post")]
 
 [editable path="UI"]
 [editable path="UI/Pill counter"]

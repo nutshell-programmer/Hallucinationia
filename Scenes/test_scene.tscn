@@ -78,15 +78,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.832495, -2.7351074, 0)
 use_collision = true
 size = Vector3(10, 6.470215, 10)
 
-[node name="monster" parent="." unique_id=1125992757 instance=ExtResource("2_50ct6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.965422, 1.5, -2.0856857)
-
-[node name="CollisionShape3D" parent="monster" index="0" unique_id=1166237419]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4058495, 0, 6.5471754)
-
-[node name="MeshInstance3D" parent="monster" index="1" unique_id=1967611572]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2841644, 0, 6.166181)
-
 [node name="Waypoints" type="Node3D" parent="." unique_id=87064785]
 
 [node name="blockbench_export" parent="." unique_id=1646685402 groups=["Pickables"] instance=ExtResource("3_50ct6")]
@@ -129,4 +120,8 @@ transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -2.2272205, 1.0650378, 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="blockbench_export6/Area3D" unique_id=781961275]
 shape = SubResource("SphereShape3D_13qdw")
 
+[node name="monster" parent="." unique_id=1125992757 instance=ExtResource("2_50ct6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.532096, 2.03, 1.5649157)
+
 [editable path="monster"]
+[editable path="monster/Jumpscare_UI"]

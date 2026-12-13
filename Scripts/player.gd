@@ -34,6 +34,7 @@ const bob_freq = 2.4
 const bob_amp = 0.05
 var t_bob = 0.0
 var cam_start_pos = Vector3.ZERO
+var cam_strength = 0
 
 func _ready():
 	cam_start_pos = camera.position
@@ -43,6 +44,7 @@ func _ready():
 	stamina_bar.value = 100
 	is_crouching = false
 	pill_counter.texture = bottle_0
+	cam_strength = 0
 
 func _input(event):
 	if event is InputEventMouseMotion:
@@ -115,6 +117,12 @@ func _process(delta):
 	else:
 		is_in_11 = false
 		
+	if cam_strength > 0:
+		camera.position.x = randf_range(-cam_strength, cam_strength)
+		camera.position.y = randf_range(-cam_strength, cam_strength)
+		
+		cam_strength = lerp(cam_strength, 0.0, 5.0 * delta)
+		
 	
 	var flat_speed = Vector2(velocity.x, velocity.z).length()
 	var target_pos = cam_start_pos
@@ -160,5 +168,8 @@ func headbob(time):
 	if is_sprinting:
 		pos *= 1.5
 	return pos
+	
+func cam_shake():
+	cam_strength = 0.5
 		
 	

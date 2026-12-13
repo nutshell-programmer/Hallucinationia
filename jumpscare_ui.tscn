@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bxrc60y1rujln"]
+
+[ext_resource type="Script" uid="uid://bdav6q8df8wxj" path="res://jumpscare_ui.gd" id="1_4c0w3"]
+[ext_resource type="Texture2D" uid="uid://bi6x06s3yqs3j" path="res://monsterFINISHED.png" id="1_fchy2"]
+[ext_resource type="PackedScene" uid="uid://cyv8exl6h2hho" path="res://Scenes/post_process.tscn" id="3_hx5db"]
+
+[node name="Jumpscare_UI" type="CanvasLayer" unique_id=2075538474]
+script = ExtResource("1_4c0w3")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1364687716]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -634.0
+offset_top = -357.0
+offset_right = 51.0
+offset_bottom = 768.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+texture = ExtResource("1_fchy2")
+
+[node name="PostProcess" parent="." unique_id=444882723 instance=ExtResource("3_hx5db")]
