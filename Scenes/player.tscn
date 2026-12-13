@@ -11,8 +11,6 @@
 [ext_resource type="Texture2D" uid="uid://by7f2jnj6cb7d" path="res://IMG_0414.PNG" id="8_pu2lt"]
 [ext_resource type="PackedScene" uid="uid://cyv8exl6h2hho" path="res://Scenes/post_process.tscn" id="9_post"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
-
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_13qdw"]
 
 [sub_resource type="Resource" id="Resource_sweqy"]
@@ -39,15 +37,13 @@ key = 68
 key_texture = ExtResource("8_pu2lt")
 metadata/_custom_type_script = "uid://cp06v51rhjmvp"
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_13qdw"]
+
 [node name="player" type="CharacterBody3D" unique_id=1994899125 groups=["Player"]]
 script = ExtResource("1_4flbx")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2014841655]
-transform = Transform3D(0.8, 0, 0, 0, 1.3, 0, 0, 0, 0.8, 0, 0, 0)
-shape = SubResource("CapsuleShape3D_xrivr")
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=910694067]
-transform = Transform3D(0.8, 0, 0, 0, 1.3, 0, 0, 0, 0.8, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1.0013402, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CapsuleMesh_13qdw")
 
 [node name="UI" parent="." unique_id=2011704118 instance=ExtResource("2_onrkg")]
@@ -68,6 +64,9 @@ collide_with_areas = true
 collide_with_bodies = false
 
 [node name="PostProcess" parent="." unique_id=1539321885 instance=ExtResource("9_post")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1809803379]
+shape = SubResource("CapsuleShape3D_13qdw")
 
 [editable path="UI"]
 [editable path="UI/Pill counter"]

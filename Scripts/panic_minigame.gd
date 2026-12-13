@@ -39,7 +39,7 @@ func start_panic():
 	pick_new_prompt()
 	
 func prepare_next():
-	event_timer.start(randf_range(60, 90))
+	event_timer.start(randf_range(210, 270))
 
 func pick_new_prompt():
 	var next: Key_Prompt = key_prompts.pick_random()

@@ -18,3 +18,13 @@ offset_top = 448.0
 offset_right = 1099.0
 offset_bottom = 609.23944
 texture = ExtResource("1_jtf0v")
+
+[node name="Label" type="Label" parent="." unique_id=910614652]
+visible = false
+layout_mode = 0
+offset_left = 832.0
+offset_top = 404.0
+offset_right = 1046.0
+offset_bottom = 427.0
+scale = Vector2(1.5, 1.5)
+text = "Go to the couch and sleep"

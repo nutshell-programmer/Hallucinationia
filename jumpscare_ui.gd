@@ -8,7 +8,3 @@ func _ready():
 
 func jumpscare():
 	monster_texture.visible = true
-	
-	await get_tree().create_timer(1.5).timeout
-	
-	monster_texture.visible = false

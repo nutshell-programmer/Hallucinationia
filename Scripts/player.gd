@@ -16,6 +16,12 @@ var cam_sen = 0.3
 @onready var bottle_3 = preload("res://PillCounter/bottle_3.png")
 @onready var bottle_4 = preload("res://PillCounter/bottle_4.png")
 @onready var bottle_5 = preload("res://PillCounter/bottle_5.png")
+@onready var jumpscare_ui = $"../monster/Jumpscare_UI"
+@onready var player_interaction_ui = $UI/player_interaction_ui
+@onready var label = $"UI/Pill counter/Label"
+@onready var ambient_sound = $"../Ambient"
+@onready var chase_loop = $"../Chase_Loop"
+@onready var jumpscare_sound = $"../Jumpscare_SFX"
 var pills = 0
 var is_crouching = false
 var crouch_speed = 1
@@ -75,6 +81,10 @@ func _process(delta):
 	
 	if insanity >= 11:
 		is_in_11 = true
+		speed -= delta
+		if speed < 0:
+			get_tree().change_scene_to_file("res://game_over_screen.tscn")
+			ambient_sound.stop()
 	else:
 		is_in_11 = false
 		
@@ -83,6 +93,10 @@ func _process(delta):
 		camera.position.y = randf_range(-cam_strength, cam_strength)
 		
 		cam_strength = lerp(cam_strength, 0.0, 5.0 * delta)
+		
+	if pills == 5:
+		label.visible = true
+	
 		
 	
 	var flat_speed = Vector2(velocity.x, velocity.z).length()
@@ -116,7 +130,17 @@ func _process(delta):
 						pill_counter.texture = bottle_4
 					elif pills == 5:
 						pill_counter.texture = bottle_5
+						
+					
 				
+		else:
+			indicator_something.visible = false
+			
+		if object.is_in_group('Couch'):
+			indicator_something.visible = true
+			if Input.is_action_just_pressed("Interact") and pills == 5:
+				get_tree().change_scene_to_file("res://survived_screen.tscn")
+				ambient_sound.stop()
 		else:
 			indicator_something.visible = false
 	else:
@@ -132,3 +156,22 @@ func cam_shake():
 	cam_strength = 0.5
 		
 	
+
+
+func _on_area_3d_body_entered(body):
+	if body == self and is_crouching == false:
+		ambient_sound.stop()
+		chase_loop.play()
+		await get_tree().create_timer(5).timeout
+		chase_loop.stop()
+		jumpscare_sound.play()
+		cam_shake()
+		jumpscare_ui.jumpscare()
+		heart.visible = false
+		player_interaction_ui.visible = false
+		pill_counter.visible = false
+		await get_tree().create_timer(1.5).timeout
+		jumpscare_sound.stop()
+		get_tree().change_scene_to_file("res://game_over_screen.tscn")
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+		

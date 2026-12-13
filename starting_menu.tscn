@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://ilmon0jq27h1"]
+
+[ext_resource type="Script" uid="uid://donl04s0t4fvc" path="res://starting_menu.gd" id="1_5cu2r"]
+
+[node name="Starting_Menu" type="Control" unique_id=1198676308]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5cu2r")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=674307535]
+z_index = -10
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.99994
+offset_top = -363.99997
+offset_right = -536.99994
+offset_bottom = -323.99997
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(28.880001, 20)
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1622309215]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -532.0
+offset_top = -237.0
+offset_right = 103.0
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.6399993, 2)
+text = "- Find all pills
+- Don't let him catch you
+- He's blind
+- Don't step on the glass (Crouch on them to avoid detection)
+- Keep an eye on your insanity meter, pass 11 is pass out
+- Once in a chance, you will start a panic attack, press the keys show on the screen
+
+Controls:
+- WASD to move
+- E to interact
+- Left CTRL to crouch
+"
