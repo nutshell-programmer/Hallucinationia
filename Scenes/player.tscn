@@ -13,6 +13,8 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xrivr"]
 
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_13qdw"]
+
 [sub_resource type="Resource" id="Resource_sweqy"]
 script = ExtResource("4_hqtel")
 key = 87
@@ -37,13 +39,16 @@ key = 68
 key_texture = ExtResource("8_pu2lt")
 metadata/_custom_type_script = "uid://cp06v51rhjmvp"
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_13qdw"]
-
 [node name="player" type="CharacterBody3D" unique_id=1994899125 groups=["Player"]]
 script = ExtResource("1_4flbx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2014841655]
+transform = Transform3D(0.8, 0, 0, 0, 1.3, 0, 0, 0, 0.8, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_xrivr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=910694067]
+transform = Transform3D(0.8, 0, 0, 0, 1.3, 0, 0, 0, 0.8, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_13qdw")
 
 [node name="UI" parent="." unique_id=2011704118 instance=ExtResource("2_onrkg")]
 
@@ -53,11 +58,8 @@ key_prompts = Array[ExtResource("4_hqtel")]([SubResource("Resource_sweqy"), SubR
 
 [node name="panic_minigame_UI" parent="Panic_Minigame" unique_id=1630402023 instance=ExtResource("5_sweqy")]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=910694067]
-mesh = SubResource("CapsuleMesh_13qdw")
-
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1856414787]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5559467, -0.07959175)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87180865, -0.07959175)
 
 [node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=300016730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0025414228, 0.07959175)
