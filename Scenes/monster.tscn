@@ -14,10 +14,6 @@ script = ExtResource("1_s3gyj")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1166237419]
 shape = SubResource("CapsuleShape3D_xrivr")
 
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1154107804]
-target_desired_distance = 0.5
-path_height_offset = -1.0
-
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1994697099]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 texture = ExtResource("2_i44lo")

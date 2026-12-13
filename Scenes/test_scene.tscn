@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://loovgc3hlnw7" path="res://Scenes/player.tscn" id="1_r5l72"]
 [ext_resource type="PackedScene" uid="uid://cb01epuf5y3bm" path="res://Scenes/monster.tscn" id="2_50ct6"]
 [ext_resource type="PackedScene" uid="uid://bm3tghi56rt6g" path="res://pill.gltf" id="3_50ct6"]
+[ext_resource type="PackedScene" uid="uid://en2ox4gwxaoq" path="res://geometry/wallMarble.glb" id="4_hb2xm"]
+[ext_resource type="PackedScene" uid="uid://b4w2tiu25m4ti" path="res://geometry/wallDoorMarble.glb" id="5_ak5v8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6adnx"]
 sky_top_color = Color(0.06369409, 0.08581095, 0.115269445, 1)
@@ -16,12 +18,11 @@ sky_material = SubResource("ProceduralSkyMaterial_6adnx")
 background_mode = 2
 sky = SubResource("Sky_uhqqe")
 
-[sub_resource type="NavigationMesh" id="NavigationMesh_xrivr"]
-vertices = PackedVector3Array(5.3324947, 1, -4.5, 5.3324947, 1, 4.5, 14.332495, 1, 4.5, 14.332495, 1, -4.5)
-polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
-
 [sub_resource type="SphereShape3D" id="SphereShape3D_13qdw"]
 radius = 1.9124839
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xrivr"]
+radius = 1.5320642
 
 [node name="test scene" type="Node3D" unique_id=1918236897]
 
@@ -70,16 +71,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2292252, 0.77487683, -1.13
 use_collision = true
 size = Vector3(0.5, 0.5, 0.5)
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=401142563]
-navigation_mesh = SubResource("NavigationMesh_xrivr")
-
-[node name="CSGBox3D8" type="CSGBox3D" parent="NavigationRegion3D" unique_id=338910026]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.832495, -2.7351074, 0)
-use_collision = true
-size = Vector3(10, 6.470215, 10)
-
-[node name="Waypoints" type="Node3D" parent="." unique_id=87064785]
-
 [node name="blockbench_export" parent="." unique_id=1646685402 groups=["Pickables"] instance=ExtResource("3_50ct6")]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0.80374336, 1.0650378, -2.3585362)
 
@@ -122,6 +113,78 @@ shape = SubResource("SphereShape3D_13qdw")
 
 [node name="monster" parent="." unique_id=1125992757 instance=ExtResource("2_50ct6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.532096, 2.03, 1.5649157)
+
+[node name="wallMarble2" parent="." unique_id=489856926 instance=ExtResource("4_hb2xm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.818058, 0.500001, -6.882691)
+
+[node name="wallMarble6" parent="." unique_id=356365129 instance=ExtResource("4_hb2xm")]
+transform = Transform3D(-1.105867e-07, 0, -0.99999994, 0, 1, 0, 2.5299287, 0, -4.3711385e-08, 16.71013, 0.500001, -0.07115555)
+
+[node name="wallMarble7" parent="." unique_id=1834537035 instance=ExtResource("4_hb2xm")]
+transform = Transform3D(-1.105867e-07, 0, -0.99999994, 0, 1, 0, 2.5299287, 0, -4.3711385e-08, 16.71013, 0.500001, -10.102748)
+
+[node name="wallMarble9" parent="." unique_id=297780794 instance=ExtResource("4_hb2xm")]
+transform = Transform3D(-1.105867e-07, 0, -0.99999994, 0, 1, 0, 2.5299287, 0, -4.3711385e-08, 7.3103037, 0.500001, -10.102748)
+
+[node name="wallMarble8" parent="." unique_id=27317034 instance=ExtResource("4_hb2xm")]
+transform = Transform3D(2.5299287, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 9.72411, 0.500001, -16.815006)
+
+[node name="wallMarble3" parent="." unique_id=1299093706 instance=ExtResource("4_hb2xm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9043446, 0.500001, -6.882691)
+
+[node name="wallDoorMarble2" parent="." unique_id=1420899878 instance=ExtResource("5_ak5v8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.822749, 0.50000054, -6.9062037)
+
+[node name="wallMarble4" parent="." unique_id=1693102815 instance=ExtResource("4_hb2xm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.851476, 0.500001, 3.1000881)
+
+[node name="wallMarble5" parent="." unique_id=386105163 instance=ExtResource("4_hb2xm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9377623, 0.500001, 3.1000881)
+
+[node name="wallDoorMarble3" parent="." unique_id=1022043030 instance=ExtResource("5_ak5v8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.856167, 0.50000054, 3.0765753)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="." unique_id=338910026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.832495, -2.7351074, 0)
+use_collision = true
+size = Vector3(10, 6.470215, 10)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=514990463]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1725087451]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 9.792767, 0, 0)
+shape = SubResource("SphereShape3D_xrivr")
+
+[node name="Waypoints" type="Node3D" parent="Area3D" unique_id=87064785]
+
+[node name="Marker3D" type="Marker3D" parent="Area3D/Waypoints" unique_id=846175823 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.652324, 0.69720364, 3.4060338)
+
+[node name="Marker3D2" type="Marker3D" parent="Area3D/Waypoints" unique_id=649486416 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.652324, 0.69720364, -3.5441177)
+
+[node name="Area3D2" type="Area3D" parent="." unique_id=1647500892]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2" unique_id=32643998]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 9.792767, 0, -10.340827)
+shape = SubResource("SphereShape3D_xrivr")
+
+[node name="Waypoints2" type="Node3D" parent="Area3D2" unique_id=666494800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.7327)
+
+[node name="Marker3D" type="Marker3D" parent="Area3D2/Waypoints2" unique_id=325972896 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.652324, 0.7969465, 3.4060335)
+
+[node name="Marker3D3" type="Marker3D" parent="Area3D2/Waypoints2" unique_id=864217032 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.675975, 0.7969465, 5.0272794)
+
+[node name="Marker3D2" type="Marker3D" parent="Area3D2/Waypoints2" unique_id=1094343251 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.652324, 0.7969465, -3.544118)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="." unique_id=70824548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.832495, -2.7351074, -9.931332)
+use_collision = true
+size = Vector3(10, 6.470215, 10)
 
 [editable path="monster"]
 [editable path="monster/Jumpscare_UI"]
