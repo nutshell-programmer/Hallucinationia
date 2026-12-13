@@ -13,6 +13,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1792155316]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -29,6 +30,7 @@ expand_mode = 1
 stretch_mode = 6
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1124399460]
+texture_filter = 1
 layout_mode = 0
 offset_left = 384.0
 offset_top = 303.0

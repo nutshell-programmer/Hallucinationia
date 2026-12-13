@@ -114,6 +114,13 @@ shape = SubResource("SphereShape3D_13qdw")
 [node name="monster" parent="." unique_id=1125992757 instance=ExtResource("2_50ct6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.532096, 2.03, 1.5649157)
 
+[node name="TextureRect" parent="monster/Jumpscare_UI" parent_id_path=PackedInt32Array(1125992757, 2075538474) index="0" unique_id=1364687716]
+texture_filter = 1
+offset_left = -540.0
+offset_top = -348.0
+offset_right = 24.5
+offset_bottom = 777.0
+
 [node name="wallMarble2" parent="." unique_id=489856926 instance=ExtResource("4_hb2xm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.818058, 0.500001, -6.882691)
 

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Hallucinationia"
-run/main_scene="uid://pfgld7vk5jwq"
+run/main_scene="uid://cpf2cmal4hc4e"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
