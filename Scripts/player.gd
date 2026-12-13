@@ -8,7 +8,6 @@ var cam_sen = 0.3
 @onready var raycast = $Camera3D/RayCast3D
 @onready var indicator_something = $UI/player_interaction_ui/Indicator2
 @onready var panic_minigame = $Panic_Minigame
-@onready var stamina_bar = $Stamina_Interface/ProgressBar
 @onready var collision_shape = $CollisionShape3D
 @onready var pill_counter = $"UI/Pill counter/TextureRect"
 @onready var bottle_0 = preload("res://PillCounter/bottle_0.png")
@@ -20,16 +19,10 @@ var cam_sen = 0.3
 var pills = 0
 var is_crouching = false
 var crouch_speed = 1
-var stamina_drain = 10
-var stamina_regen = 10
-var can_start_timer = false
-var timer = 0.5
-var sprint_speed = 4
 var tired = false
 var insanity = 0.0
 var insanity_increase = 0.05 # per second (takes about 3 and a half minutes to hit 11)
 var is_in_11 = false
-var is_sprinting: bool
 const bob_freq = 2.4
 const bob_amp = 0.05
 var t_bob = 0.0
@@ -40,8 +33,6 @@ func _ready():
 	cam_start_pos = camera.position
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	indicator_something.visible = false
-	stamina_bar.visible = false
-	stamina_bar.value = 100
 	is_crouching = false
 	pill_counter.texture = bottle_0
 	cam_strength = 0
@@ -58,34 +49,6 @@ func _physics_process(delta):
 	var input_2D = Input.get_vector("Left", "Right", "Forward", "Backward")
 	var input_3D = Vector3(input_2D.x, 0, input_2D.y)
 	var direction = transform.basis * input_3D
-	var fill = stamina_bar.get_theme_stylebox("fill").duplicate()
-	
-	if stamina_bar.value <= 0:
-		tired = true
-		fill.bg_color = Color.RED
-		stamina_bar.add_theme_stylebox_override("fill", fill) 
-		
-	
-	if Input.is_action_pressed("Sprint") and input_2D != Vector2.ZERO and stamina_bar.value > 0 and tired == false and is_crouching == false:
-		is_sprinting = true
-		speed = sprint_speed
-		stamina_bar.value -= stamina_drain * delta
-		can_start_timer = false
-		timer = 0.5
-		stamina_bar.visible = true
-	else:
-		is_sprinting = false
-		speed = 2
-		can_start_timer = true
-		if can_start_timer == true:
-			timer -= delta
-			if timer <= 0:
-				stamina_bar.value += stamina_regen * delta
-				if stamina_bar.value >= 100:
-					stamina_bar.visible = false
-					tired = false
-					fill.bg_color = Color.GREEN
-					stamina_bar.add_theme_stylebox_override("fill", fill) 
 					
 	if Input.is_action_pressed("Crouch"):
 		is_crouching = true
@@ -104,9 +67,6 @@ func _physics_process(delta):
 	velocity.y -= gravity * delta
 	
 	move_and_slide()
-	
-	if get_slide_collision_count() > 0:
-		print("Collision detected!")
 	
 func _process(delta):
 	if is_in_11 == false:
@@ -166,8 +126,6 @@ func headbob(time):
 	var pos = Vector3.ZERO
 	pos.y = sin(time * bob_freq) * bob_amp
 	pos.x = cos(time * bob_freq / 2) * bob_amp
-	if is_sprinting:
-		pos *= 1.5
 	return pos
 	
 func cam_shake():

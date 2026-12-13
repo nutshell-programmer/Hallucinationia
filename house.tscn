@@ -9,6 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://d2i0kfdrhf8o8" path="res://geometry/wallMarble_roughness.png" id="6_umavc"]
 [ext_resource type="Texture2D" uid="uid://dhelx3daq6pa3" path="res://geometry/archMarble_albedo.png" id="7_shbcp"]
 [ext_resource type="Texture2D" uid="uid://dbu2ohube2ni4" path="res://geometry/archMarble_roughness.png" id="8_qj8ql"]
+[ext_resource type="PackedScene" uid="uid://cb01epuf5y3bm" path="res://Scenes/monster.tscn" id="10_0l6dv"]
+[ext_resource type="PackedScene" uid="uid://vh6u72vpxjsn" path="res://geometry/doorWood3.glb" id="11_k3v7f"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2fkgk"]
 resource_name = "floorMarble"
@@ -310,6 +312,15 @@ shadow_mesh = SubResource("ArrayMesh_5q7vf")
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_4bwe5"]
 data = PackedVector3Array(1.339, 2.645, 1.9, 2, 4, 1.9, 1.339, 4, 1.9, 1.339, 2.645, 1.9, 2, 2.645, 1.9, 2, 4, 1.9, 1.339, 0, 1.9, 2, 2.645, 1.9, 1.339, 2.645, 1.9, 1.339, 0, 1.9, 2, 0, 1.9, 2, 2.645, 1.9, 1.0942, 3.1627998, 1.9, 1.339, 2.645, 1.9, 1.339, 4, 1.9, 1.0942, 3.1627998, 1.9, 1.339, 4, 1.9, 1.0942, 4, 1.9, 1.0942, 4, 1.9, 0.4689, 3.5361, 1.9, 1.0942, 3.1627998, 1.9, 1.0942, 4, 1.9, 0.4689, 4, 1.9, 0.4689, 3.5361, 1.9, 0.4689, 4, 1.9, 0, 3.6195, 1.9, 0.4689, 3.5361, 1.9, 0.4689, 4, 1.9, 0, 4, 1.9, 0, 3.6195, 1.9, 0, 4, 1.9, -0.46899998, 3.5361, 1.9, 0, 3.6195, 1.9, 0, 4, 1.9, -0.46899998, 4, 1.9, -0.46899998, 3.5361, 1.9, -0.46899998, 4, 1.9, -1.0942, 3.1627998, 1.9, -0.46899998, 3.5361, 1.9, -0.46899998, 4, 1.9, -1.0942, 4, 1.9, -1.0942, 3.1627998, 1.9, -1.339, 2.645, 1.9, -1.0942, 3.1627998, 1.9, -1.0942, 4, 1.9, -1.339, 2.645, 1.9, -1.0942, 4, 1.9, -1.339, 4, 1.9, -2, 2.645, 1.9, -1.339, 2.645, 1.9, -1.339, 4, 1.9, -2, 2.645, 1.9, -1.339, 4, 1.9, -2, 4, 1.9, -2, 0, 1.9, -1.339, 2.645, 1.9, -2, 2.645, 1.9, -2, 0, 1.9, -1.339, 0, 1.9, -1.339, 2.645, 1.9, -1.0942, 3.1627998, 1.9, -0.46899998, 3.5361, 2, -0.46899998, 3.5361, 1.9, -1.0942, 3.1627998, 1.9, -1.0942, 3.1627998, 2, -0.46899998, 3.5361, 2, 0, 3.6195, 1.9, 0.4689, 3.5361, 2, 0.4689, 3.5361, 1.9, 0, 3.6195, 1.9, 0, 3.6195, 2, 0.4689, 3.5361, 2, 1.339, 2.645, 1.9, 1.339, 0, 2, 1.339, 0, 1.9, 1.339, 2.645, 1.9, 1.339, 2.645, 2, 1.339, 0, 2, -1.339, 2.645, 1.9, -1.0942, 3.1627998, 2, -1.0942, 3.1627998, 1.9, -1.339, 2.645, 1.9, -1.339, 2.645, 2, -1.0942, 3.1627998, 2, 1.0942, 3.1627998, 1.9, 1.339, 2.645, 2, 1.339, 2.645, 1.9, 1.0942, 3.1627998, 1.9, 1.0942, 3.1627998, 2, 1.339, 2.645, 2, -0.46899998, 3.5361, 1.9, 0, 3.6195, 2, 0, 3.6195, 1.9, -0.46899998, 3.5361, 1.9, -0.46899998, 3.5361, 2, 0, 3.6195, 2, 0.4689, 3.5361, 1.9, 1.0942, 3.1627998, 2, 1.0942, 3.1627998, 1.9, 0.4689, 3.5361, 1.9, 0.4689, 3.5361, 2, 1.0942, 3.1627998, 2, -1.339, 0, 1.9, -1.339, 2.645, 2, -1.339, 2.645, 1.9, -1.339, 0, 1.9, -1.339, 0, 2, -1.339, 2.645, 2)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_kjvky"]
+radius = 1.5320642
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xrivr"]
+radius = 10.921299
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xrivr"]
+size = Vector3(1.6445923, 2.6591797, 0.30859375)
 
 [node name="House" type="Node3D" unique_id=635431303]
 
@@ -630,6 +641,7 @@ shape = SubResource("ConcavePolygonShape3D_86jnc")
 transform = Transform3D(-8.2612445e-08, 0, -1, 0, 1, 0, 1.8899522, 0, -4.371139e-08, 6.5903015, -0.010807514, -5.7939878)
 
 [node name="wallMarble" type="MeshInstance3D" parent="wallMarble12" unique_id=918765370]
+transform = Transform3D(1.0871818, 0, 0, 0, 0.9999999, 0, 7.1054274e-15, 0, 0.9999999, -0.15509963, 0, 0)
 mesh = SubResource("ArrayMesh_g8hj0")
 metadata/extras = {
 "yp_decal": {}
@@ -796,3 +808,105 @@ shape = SubResource("ConcavePolygonShape3D_4bwe5")
 
 [node name="player" parent="." unique_id=1994899125 instance=ExtResource("5_vy7fe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11162233, 1.0221798, 1.9542322)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=29643192]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1762954975]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -0.83830833, 0, 1.5653324)
+shape = SubResource("SphereShape3D_kjvky")
+
+[node name="Waypoints" type="Node3D" parent="Area3D" unique_id=2111780526]
+
+[node name="Marker3D" type="Marker3D" parent="Area3D/Waypoints" unique_id=1773757149 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.769409, 0.80056024, 4.835721)
+
+[node name="Marker3D2" type="Marker3D" parent="Area3D/Waypoints" unique_id=1825593416 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.600371, 0.3421895, -1.5468694)
+
+[node name="Area3D2" type="Area3D" parent="." unique_id=191133747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 11.308554)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D2" unique_id=1584264127]
+shape = SubResource("SphereShape3D_xrivr")
+
+[node name="Waypoints2" type="Node3D" parent="Area3D2/CollisionShape3D" unique_id=425433430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11.308554)
+
+[node name="Marker3D" type="Marker3D" parent="Area3D2/CollisionShape3D/Waypoints2" unique_id=1984281711 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.338215, 0.80056024, 12.812479)
+
+[node name="Marker3D4" type="Marker3D" parent="Area3D2/CollisionShape3D/Waypoints2" unique_id=1200430210 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7063196, 0.80056024, 5.9381237)
+
+[node name="Marker3D2" type="Marker3D" parent="Area3D2/CollisionShape3D/Waypoints2" unique_id=1756868473 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.74838, 0.3421895, 13.99266)
+
+[node name="Marker3D3" type="Marker3D" parent="Area3D2/CollisionShape3D/Waypoints2" unique_id=1231299956 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.752806, 0.3421895, 7.048683)
+
+[node name="Area3D3" type="Area3D" parent="." unique_id=2146441896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.1893425)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D3" unique_id=1536996481]
+shape = SubResource("SphereShape3D_xrivr")
+
+[node name="Waypoints2" type="Node3D" parent="Area3D3/CollisionShape3D" unique_id=381437219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11.308554)
+
+[node name="Marker3D" type="Marker3D" parent="Area3D3/CollisionShape3D/Waypoints2" unique_id=639394189 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1708107, 0.80056024, 14.647444)
+
+[node name="Marker3D8" type="Marker3D" parent="Area3D3/CollisionShape3D/Waypoints2" unique_id=128623124 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1708107, 0.80056024, 11.10507)
+
+[node name="Marker3D2" type="Marker3D" parent="Area3D3/CollisionShape3D/Waypoints2" unique_id=564861212 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2430563, 0.3421895, 15.191981)
+
+[node name="Marker3D3" type="Marker3D" parent="Area3D3/CollisionShape3D/Waypoints2" unique_id=1500272566 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.066904, 0.3421895, 7.9997253)
+
+[node name="Marker3D4" type="Marker3D" parent="Area3D3/CollisionShape3D/Waypoints2" unique_id=505439755 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.066904, 0.3421895, 11.095285)
+
+[node name="Marker3D5" type="Marker3D" parent="Area3D3/CollisionShape3D/Waypoints2" unique_id=570300541 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.066904, 0.3421895, 12.17502)
+
+[node name="Marker3D6" type="Marker3D" parent="Area3D3/CollisionShape3D/Waypoints2" unique_id=1352865912 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2702632, 0.3421895, 12.17502)
+
+[node name="Marker3D7" type="Marker3D" parent="Area3D3/CollisionShape3D/Waypoints2" unique_id=380532728 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2702632, 0.3421895, 7.971672)
+
+[node name="Marker3D9" type="Marker3D" parent="Area3D3/CollisionShape3D/Waypoints2" unique_id=318142582 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8287802, 0.3421895, 9.587061)
+
+[node name="Marker3D10" type="Marker3D" parent="Area3D3/CollisionShape3D/Waypoints2" unique_id=1139876667 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9120828, 0.3421895, 9.587061)
+
+[node name="Marker3D11" type="Marker3D" parent="Area3D3/CollisionShape3D/Waypoints2" unique_id=504444576 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9120828, 0.3421895, 13.543858)
+
+[node name="Marker3D12" type="Marker3D" parent="Area3D3/CollisionShape3D/Waypoints2" unique_id=1489422573 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.80099916, 0.3421895, 13.543858)
+
+[node name="Marker3D13" type="Marker3D" parent="Area3D3/CollisionShape3D/Waypoints2" unique_id=1943448988 groups=["Waypoints"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.020107329, 0.3421895, 15.375317)
+
+[node name="monster" parent="." unique_id=1125992757 instance=ExtResource("10_0l6dv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5520439, 9.735544)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1443507310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5274353, -0.46382177, 3.886385)
+use_collision = true
+size = Vector3(22.448303, 1, 31.617249)
+
+[node name="doorWood32" parent="." unique_id=5370041 instance=ExtResource("11_k3v7f")]
+transform = Transform3D(2.9802322e-08, 0, 1, 0, 1, 0, -1, 0, 2.9802322e-08, -8.40601, 0.03617823, 1.9636765)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="doorWood32" unique_id=552375966]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="doorWood32/StaticBody3D" unique_id=1251105566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.006744623, 1.3380933, 1.8961339)
+shape = SubResource("BoxShape3D_xrivr")
+
+[editable path="doorWood32"]
