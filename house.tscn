@@ -1716,7 +1716,7 @@ transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, -1.1688428e-12, 0, 1.16
 shape = SubResource("BoxShape3D_xrivr")
 
 [node name="BrokenGlass25" parent="." unique_id=1933213419 instance=ExtResource("79_6ixhl")]
-transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, 0.5, 0, -0.5, -2.1855694e-08, -0.55724454, 0.049999952, 5.0493765)
+transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, 0.5, 0, -0.5, -2.1855694e-08, 0.18480194, 0.049999952, 6.055362)
 
 [node name="Area3D" type="Area3D" parent="BrokenGlass25" unique_id=1664384661 groups=["Broken_Glass"]]
 
@@ -1752,7 +1752,7 @@ transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, -1.1688428e-12, 0, 1.16
 shape = SubResource("BoxShape3D_xrivr")
 
 [node name="BrokenGlass29" parent="." unique_id=717663452 instance=ExtResource("79_6ixhl")]
-transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, 0.5, 0, -0.5, -2.1855694e-08, 2.0117178, 0.049999952, 10.731375)
+transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, 0.5, 0, -0.5, -2.1855694e-08, 1.0441287, 0.049999952, 10.019018)
 
 [node name="Area3D" type="Area3D" parent="BrokenGlass29" unique_id=1417069919 groups=["Broken_Glass"]]
 
@@ -1770,7 +1770,7 @@ transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, -1.1688428e-12, 0, 1.16
 shape = SubResource("BoxShape3D_xrivr")
 
 [node name="BrokenGlass18" parent="." unique_id=1134698785 instance=ExtResource("79_6ixhl")]
-transform = Transform3D(0.3, 0, 0, 0, -1.3113417e-08, 0.3, 0, -0.3, -1.3113417e-08, -1.7082207, 0.049999952, -2.7801611)
+transform = Transform3D(0.3, 0, 0, 0, -1.3113417e-08, 0.3, 0, -0.3, -1.3113417e-08, -1.33641, 0.049999952, -3.8916392)
 
 [node name="Area3D" type="Area3D" parent="BrokenGlass18" unique_id=1239051008 groups=["Broken_Glass"]]
 
@@ -1779,7 +1779,7 @@ transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, -1.1688428e-12, 0, 1.16
 shape = SubResource("BoxShape3D_xrivr")
 
 [node name="BrokenGlass19" parent="." unique_id=1295113235 instance=ExtResource("79_6ixhl")]
-transform = Transform3D(0.3, 0, 0, 0, -1.3113417e-08, 0.3, 0, -0.3, -1.3113417e-08, -0.7732488, 0.049999952, -6.6150613)
+transform = Transform3D(0.3, 0, 0, 0, -1.3113417e-08, 0.3, 0, -0.3, -1.3113417e-08, -1.5654058, 0.049999952, -8.080276)
 
 [node name="Area3D" type="Area3D" parent="BrokenGlass19" unique_id=1202821744 groups=["Broken_Glass"]]
 
@@ -1788,7 +1788,7 @@ transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, -1.1688428e-12, 0, 1.16
 shape = SubResource("BoxShape3D_xrivr")
 
 [node name="BrokenGlass20" parent="." unique_id=1558130225 instance=ExtResource("79_6ixhl")]
-transform = Transform3D(0.3, 0, 0, 0, -1.3113417e-08, 0.3, 0, -0.3, -1.3113417e-08, 0.8053961, 0.049999952, -8.781722)
+transform = Transform3D(0.3, 0, 0, 0, -1.3113417e-08, 0.3, 0, -0.3, -1.3113417e-08, -0.05710697, 0.049999952, -6.5566034)
 
 [node name="Area3D" type="Area3D" parent="BrokenGlass20" unique_id=1861436376 groups=["Broken_Glass"]]
 
@@ -1797,7 +1797,7 @@ transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, -1.1688428e-12, 0, 1.16
 shape = SubResource("BoxShape3D_xrivr")
 
 [node name="BrokenGlass21" parent="." unique_id=430690796 instance=ExtResource("79_6ixhl")]
-transform = Transform3D(0.3, 0, 0, 0, -1.3113417e-08, 0.3, 0, -0.3, -1.3113417e-08, 2.909185, 0.059754327, -6.8668323)
+transform = Transform3D(0.3, 0, 0, 0, -1.3113417e-08, 0.3, 0, -0.3, -1.3113417e-08, 2.0203834, 0.059754327, -8.103071)
 
 [node name="Area3D" type="Area3D" parent="BrokenGlass21" unique_id=600179234 groups=["Broken_Glass"]]
 
