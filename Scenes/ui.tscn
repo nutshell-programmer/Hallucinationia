@@ -19,10 +19,10 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 69.0
-offset_top = -254.0
-offset_right = 301.0
-offset_bottom = -10.0
+offset_left = 22.0
+offset_top = -256.0
+offset_right = 254.0
+offset_bottom = -12.0
 grow_vertical = 0
 
 [node name="player_interaction_ui" type="Control" parent="." unique_id=2082703141]
@@ -40,13 +40,19 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Indicator" type="Sprite2D" parent="player_interaction_ui" unique_id=174484830]
-scale = Vector2(0.05, 0.05)
+position = Vector2(25, 25)
+scale = Vector2(0.01, 0.01)
 texture = ExtResource("2_27fn8")
 
 [node name="Indicator2" type="Sprite2D" parent="player_interaction_ui" unique_id=1020864043]
 visible = false
-scale = Vector2(0.05, 0.05)
+position = Vector2(25, 25)
+scale = Vector2(0.01, 0.01)
 texture = ExtResource("3_nltto")
 
 [node name="Pill counter" parent="." unique_id=1213131864 instance=ExtResource("4_2246s")]
 layout_mode = 1
+offset_left = 37.0
+offset_top = 23.0
+offset_right = 37.0
+offset_bottom = 23.0
